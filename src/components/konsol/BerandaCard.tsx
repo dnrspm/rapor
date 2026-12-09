@@ -2,16 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowUpTrayIcon,
-  CheckIcon,
-  ChevronUpIcon,
-  ClipboardDocumentCheckIcon,
-  EyeIcon,
-  LanguageIcon,
-  PaperAirplaneIcon,
-  TvIcon,
-} from "@heroicons/react/24/outline";
+import { ChevronUpIcon } from "@heroicons/react/24/outline";
 import {
   ACTOR,
   formatClock,
@@ -24,15 +15,13 @@ import { useKonsol } from "./useKonsol";
 import ui from "./ui.module.css";
 import styles from "./BerandaCard.module.css";
 
-type Icon = typeof EyeIcon;
-
-const steps: { label: string; icon: Icon }[] = [
-  { label: "Metadata Indikator", icon: ArrowUpTrayIcon },
-  { label: "Metadata IRB", icon: LanguageIcon },
-  { label: "Pengecekan Data", icon: ClipboardDocumentCheckIcon },
-  { label: "Simulasi Data", icon: TvIcon },
-  { label: "Preview Rapor", icon: EyeIcon },
-  { label: "Publish Rapor", icon: PaperAirplaneIcon },
+const steps = [
+  { label: "Metadata Indikator", image: "img-metadata-indikator.png" },
+  { label: "Metadata IRB", image: "img-metadata-irb.png" },
+  { label: "Pengecekan Data", image: "img-pengecekan-data.png" },
+  { label: "Simulasi Data", image: "img-simulasi-data.png" },
+  { label: "Preview Rapor", image: "img-preview-rapor.png" },
+  { label: "Publish Rapor", image: "img-publish-data.png" },
 ];
 
 /** Prototipe: metadata sudah dikonfirmasi, jadi proses ada di Pengecekan Data. */
@@ -86,7 +75,7 @@ export function BerandaCard() {
       <h2 className={styles.title}>Pembuatan Rapor Pendidikan {state.year}</h2>
 
       <ol className={styles.stepper} aria-label="Tahapan pembuatan rapor">
-        {steps.map(({ label: stepLabel, icon: Icon }, index) => {
+        {steps.map(({ label: stepLabel, image }, index) => {
           const done = index < CURRENT_STEP;
           const current = index === CURRENT_STEP;
           return (
@@ -95,14 +84,24 @@ export function BerandaCard() {
               className={`${styles.step} ${done ? styles.done : ""} ${current ? styles.current : ""}`}
               aria-current={current ? "step" : undefined}
             >
-              <span className={styles.stepIcon}>
-                {done ? (
-                  <CheckIcon width={24} height={24} aria-hidden="true" />
-                ) : (
-                  <Icon width={24} height={24} aria-hidden="true" />
-                )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className={styles.stepImage}
+                src={`/assets/konsol/${image}`}
+                alt=""
+                width={54}
+                height={54}
+              />
+              <span className={styles.stepLabel}>
+                {stepLabel}
+                <span className={ui.srOnly}>
+                  {done
+                    ? " (selesai)"
+                    : current
+                      ? " (tahap saat ini)"
+                      : " (belum dimulai)"}
+                </span>
               </span>
-              <span className={styles.stepLabel}>{stepLabel}</span>
             </li>
           );
         })}
@@ -115,11 +114,14 @@ export function BerandaCard() {
               Alirkan ke Preview
             </h3>
             <p className={styles.sectionText}>
-              Data seluruh produsen harus disetujui sebelum dialirkan ke preview.
+              Data seluruh produsen harus disetujui sebelum dialirkan ke
+              preview.
             </p>
           </div>
           <span className={`${ui.badge} ${label.tone}`} role="status">
-            {view === "sedang" ? <span className={ui.spinner} aria-hidden="true" /> : null}
+            {view === "sedang" ? (
+              <span className={ui.spinner} aria-hidden="true" />
+            ) : null}
             {label.text}
           </span>
         </div>
@@ -131,7 +133,9 @@ export function BerandaCard() {
               {pending.map((p) => p.name).join(", ")}.
             </p>
             {state.preview.stale ? (
-              <p>Data atau metadata berubah. Preview belum memakai data terbaru.</p>
+              <p>
+                Data atau metadata berubah. Preview belum memakai data terbaru.
+              </p>
             ) : null}
           </div>
         ) : null}
@@ -142,25 +146,31 @@ export function BerandaCard() {
 
         {view === "sedang" ? (
           <p className={styles.helper}>
-            Dialirkan sejak {formatClock(state.preview.startedAt)}. Mohon tunggu.
+            Dialirkan sejak {formatClock(state.preview.startedAt)}. Mohon
+            tunggu.
           </p>
         ) : null}
 
         {view === "berhasil" ? (
           <p className={styles.helper}>
-            Dialirkan oleh {state.preview.by} pada {formatTime(state.preview.doneAt)}.
+            Dialirkan oleh {state.preview.by} pada{" "}
+            {formatTime(state.preview.doneAt)}.
           </p>
         ) : null}
 
         {view === "gagal" ? (
           <p className={styles.helper}>
-            Pengaliran ke preview gagal pada {formatTime(state.preview.doneAt)}. Data belum berubah. Coba alirkan lagi.
+            Pengaliran ke preview gagal pada {formatTime(state.preview.doneAt)}.
+            Data belum berubah. Coba alirkan lagi.
           </p>
         ) : null}
 
         <div className={styles.previewActions}>
           {view === "belum-bisa" ? (
-            <Link href="/konsol/pengecekan-data" className={`${ui.btn} ${ui.secondary}`}>
+            <Link
+              href="/konsol/pengecekan-data"
+              className={`${ui.btn} ${ui.secondary}`}
+            >
               Buka Pengecekan Data
             </Link>
           ) : null}
@@ -250,7 +260,11 @@ export function BerandaCard() {
             >
               Batal
             </button>
-            <button type="button" className={`${ui.btn} ${ui.primary}`} onClick={startPreview}>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.primary}`}
+              onClick={startPreview}
+            >
               Alirkan ke Preview
             </button>
           </>

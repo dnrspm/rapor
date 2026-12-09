@@ -13,7 +13,7 @@
   font-weight: var(--sd-text-headingmedium-weight);
 }
 
-/* Stepper */
+/* Stepper: gambar dan garis penghubung mengikuti staging */
 .stepper {
   display: flex;
   margin: 0 0 16px;
@@ -37,9 +37,9 @@
 .step + .step::before {
   content: "";
   position: absolute;
-  top: 24px;
-  right: calc(50% + 32px);
-  width: calc(100% - 64px);
+  top: 27px;
+  right: calc(50% + 34px);
+  width: calc(100% - 68px);
   height: 2px;
   background: var(--sd-gray-10);
 }
@@ -49,24 +49,15 @@
   background: var(--sd-blue-70);
 }
 
-.stepIcon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--sd-gray-5);
+.stepImage {
+  width: 54px;
+  height: 54px;
 }
 
-.done .stepIcon {
-  background: var(--sd-blue-70);
-  color: var(--sd-white);
-}
-
-.current .stepIcon {
-  background: var(--sd-blue-5);
-  color: var(--sd-blue-70);
-  box-shadow: inset 0 0 0 2px var(--sd-blue-70);
+/* Tahap yang belum dimulai tampil abu-abu */
+.step:not(.done):not(.current) .stepImage {
+  filter: grayscale(1);
+  opacity: 0.55;
 }
 
 .stepLabel {

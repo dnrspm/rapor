@@ -27,10 +27,10 @@ import ui from "./ui.module.css";
 import styles from "./PengecekanData.module.css";
 
 /**
- * Dashboard Kualitas Data Looker. Ganti dengan URL dashboard yang sebenarnya;
+ * Dashboard Kualitas Data. Sementara memakai halaman dummy; ganti dengan URL Looker yang sebenarnya;
  * filter Data Owner dan Tahun ditambahkan sebagai parameter.
  */
-const LOOKER_URL = "https://lookerstudio.google.com/";
+const LOOKER_URL = "/dummy-looker";
 
 type DialogState =
   | { kind: "alirkan" }
@@ -466,7 +466,7 @@ export function PengecekanData() {
             </button>
             <button
               type="button"
-              className={`${ui.btn} ${ui.danger}`}
+              className={`${ui.btn} ${ui.destructive}`}
               disabled={!reason.trim()}
               onClick={() => {
                 if (target) {

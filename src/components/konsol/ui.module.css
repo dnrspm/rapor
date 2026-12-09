@@ -1,62 +1,96 @@
-/* Tombol PRD: satu ukuran (tinggi 40px) dengan tiga gaya. */
+/* Tombol mengikuti Button Seragam (ukuran md): tinggi baris + 16px, padding 8x16,
+   radius 4, gap 4, teks Action semibold. Varian: ultimate (biru), secondary
+   (outline), destructive (merah solid), destructive-secondary (outline merah). */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  gap: 4px;
+  height: calc(var(--sd-text-action-line) + 16px);
+  padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: var(--sd-radius-sm);
   font: inherit;
+  font-size: var(--sd-text-action-size);
+  line-height: var(--sd-text-action-line);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 120ms ease;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--sd-interactive-focused);
-  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--sd-white),
+    0 0 0 4px var(--sd-interactive-focused);
 }
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
-  background: var(--sd-gray-5);
-  border-color: var(--sd-gray-10);
-  color: var(--sd-text-disabled, var(--sd-gray-30));
+  background: var(--sd-gray-20);
+  border-color: transparent;
+  color: var(--sd-gray-50);
 }
 
-/* Biru solid: aksi utama */
+/* Ultimate: aksi umum, biru */
 .primary {
-  background: var(--sd-interactive-default);
+  background: var(--sd-blue-70);
   color: var(--sd-white);
 }
 
 .primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--sd-interactive-hovered);
+  background: var(--sd-blue-80);
 }
 
-/* Outline abu-abu: aksi sekunder */
+.primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-blue-90);
+}
+
+/* Secondary: outline */
 .secondary {
-  background: var(--sd-white);
-  border-color: var(--sd-border-default);
-  color: var(--sd-text-default);
+  background: transparent;
+  border-color: var(--sd-gray-50);
+  color: var(--sd-gray-90);
 }
 
 .secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--sd-gray-5);
+  background: var(--sd-gray-0);
 }
 
-/* Outline merah: aksi menolak */
+.secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-gray-10);
+}
+
+/* Destructive-secondary: outline merah (Tolak di kartu) */
 .danger {
-  background: var(--sd-white);
-  border-color: var(--sd-interactive-critical);
-  color: var(--sd-text-critical);
+  background: transparent;
+  border-color: var(--sd-red-60);
+  color: var(--sd-red-60);
 }
 
 .danger:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--sd-red-5);
+}
+
+.danger:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-red-10);
+}
+
+/* Destructive: merah solid, konfirmasi final Tolak */
+.destructive {
+  background: var(--sd-red-60);
+  color: var(--sd-white);
+}
+
+.destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-red-70);
+}
+
+.destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-red-80);
 }
 
 /* Badge status */
