@@ -5,30 +5,53 @@
   padding: 40px 60px 64px;
 }
 
-/* Pemilih tahun data di header halaman: label di kiri, kolom 40px. */
+/* Select Seragam: label body di atas (gap 4), tinggi body-line + 24,
+   padding 12x16, border gray-50, ikon panah sendiri, fokus biru + cincin 2px. */
 .year {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .yearLabel {
-  font-size: var(--sd-text-bodysmall-size);
-  line-height: var(--sd-text-bodysmall-line);
-  color: var(--sd-gray-60);
-  white-space: nowrap;
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  color: var(--sd-gray-90);
+}
+
+.selectWrap {
+  position: relative;
+  width: 260px;
 }
 
 .select {
-  width: 240px;
-  height: 40px;
-  padding: 0 12px;
+  width: 100%;
+  height: calc(var(--sd-text-body-line) + 24px);
+  padding: 12px 40px 12px 16px;
+  appearance: none;
   background: var(--sd-white);
   border: 1px solid var(--sd-gray-50);
-  border-radius: var(--sd-radius-sm);
+  border-radius: 4px;
   font: inherit;
-  font-weight: 600;
   color: var(--sd-gray-90);
+  outline: none;
+  transition: box-shadow 0.15s;
+}
+
+.select:focus {
+  border-color: var(--sd-blue-50);
+  box-shadow: 0 0 0 2px var(--sd-interactive-focused);
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  color: var(--sd-gray-70);
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .hint {
@@ -360,7 +383,7 @@
   font-weight: 400;
 }
 
-/* Chip filter Seragam (small): 4x12, teks 14/20 semibold, pill. */
+/* Chip filter Seragam (regular): 8x16, teks body 16/24 semibold, pill. */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -369,14 +392,14 @@
 }
 
 .chip {
-  padding: 4px 12px;
+  padding: 8px 16px;
   background: var(--sd-white);
   border: 1px solid var(--sd-gray-50);
   border-radius: var(--sd-radius-pill);
   color: var(--sd-gray-90);
   font: inherit;
-  font-size: var(--sd-text-bodysmall-size);
-  line-height: var(--sd-text-bodysmall-line);
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
   font-weight: 600;
   cursor: pointer;
 }

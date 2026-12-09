@@ -158,13 +158,25 @@ export function PengecekanData() {
             <label htmlFor="tahun-data" className={styles.yearLabel}>
               Tahun data
             </label>
-            <select
-              id="tahun-data"
-              className={styles.select}
-              defaultValue={state.year}
-            >
-              <option value={state.year}>Rapor Pendidikan {state.year}</option>
-            </select>
+            <div className={styles.selectWrap}>
+              <select
+                id="tahun-data"
+                className={styles.select}
+                defaultValue={state.year}
+              >
+                <option value={state.year}>
+                  Rapor Pendidikan {state.year}
+                </option>
+              </select>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className={styles.selectIcon}
+                fill="currentColor"
+              >
+                <path d="M7 10l5 5 5-5z" />
+              </svg>
+            </div>
           </div>
         }
       />
