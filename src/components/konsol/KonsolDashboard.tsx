@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BerandaCard } from "./BerandaCard";
 import styles from "./KonsolDashboard.module.css";
 
 /**
@@ -14,10 +15,12 @@ const release = {
 
 export function KonsolDashboard() {
   return (
-    <>
+    <div className={styles.page}>
       <h1 className={styles.title}>
         Selamat datang di Dasbor Konsol Admin, Admin 1 Konsol!
       </h1>
+
+      <BerandaCard />
 
       <article className={styles.card}>
         <div className={styles.banner}>
@@ -83,6 +86,6 @@ export function KonsolDashboard() {
           aria-hidden="true"
         />
       </section>
-    </>
+    </div>
   );
 }

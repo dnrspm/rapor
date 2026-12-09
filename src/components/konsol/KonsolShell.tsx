@@ -13,6 +13,7 @@ import {
   FolderPlusIcon,
   TvIcon,
 } from "@heroicons/react/24/outline";
+import { useKonsolSimulation } from "./useKonsol";
 import styles from "./KonsolShell.module.css";
 
 type Icon = typeof HomeIcon;
@@ -34,7 +35,7 @@ const secondary: NavItem[] = [
     icon: DocumentArrowUpIcon,
     children: ["Metadata Indikator", "Metadata IRB"],
   },
-  { label: "Pengecekan Data", icon: EyeIcon },
+  { label: "Pengecekan Data", icon: EyeIcon, href: "/konsol/pengecekan-data" },
   {
     label: "Simulasi Data",
     icon: TvIcon,
@@ -191,6 +192,7 @@ function AccountMenu() {
 /** Kerangka Konsol Admin: navbar, sidebar, dan area konten. */
 export function KonsolShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  useKonsolSimulation();
 
   return (
     <div className={styles.root}>

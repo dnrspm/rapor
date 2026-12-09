@@ -221,7 +221,6 @@
 .main {
   flex: 1;
   min-width: 0;
-  padding: 64px 60px;
 }
 
 @media (max-width: 900px) {
@@ -241,7 +240,4 @@
     height: auto;
   }
 
-  .main {
-    padding: 32px 16px;
-  }
 }

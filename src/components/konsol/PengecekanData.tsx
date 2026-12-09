@@ -1,0 +1,556 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useState } from "react";
+import {
+  ArrowPathIcon,
+  ArrowTopRightOnSquareIcon,
+  LockClosedIcon,
+} from "@heroicons/react/24/outline";
+import {
+  approvedCount,
+  decisionCount,
+  formatClock,
+  formatTime,
+  isChecking,
+  previewView,
+  statusLabel,
+  type Producer,
+  type ProducerStatus,
+} from "@/lib/konsol/pengecekan";
+import { Dialog } from "./Dialog";
+import { KonsolPageHeader } from "./PageHeader";
+import { SimulationPanel } from "./SimulationPanel";
+import { StatusBadge } from "./StatusBadge";
+import { useKonsol } from "./useKonsol";
+import ui from "./ui.module.css";
+import styles from "./PengecekanData.module.css";
+
+/**
+ * Dashboard Kualitas Data Looker. Ganti dengan URL dashboard yang sebenarnya;
+ * filter Data Owner dan Tahun ditambahkan sebagai parameter.
+ */
+const LOOKER_URL = "https://lookerstudio.google.com/";
+
+type DialogState =
+  | { kind: "alirkan" }
+  | { kind: "setujui"; id: string }
+  | { kind: "tolak"; id: string }
+  | { kind: "riwayat"; id: string }
+  | { kind: "akses" }
+  | null;
+
+const tone: Record<ProducerStatus, string> = {
+  belum: styles.toneNeutral,
+  diperiksa: styles.toneInfo,
+  gagal: styles.tonePurple,
+  error: styles.toneCritical,
+  menunggu: styles.toneWarning,
+  ditolak: styles.toneOrange,
+  disetujui: styles.toneSuccess,
+};
+
+function message(p: Producer) {
+  switch (p.status) {
+    case "belum":
+      return p.hasData
+        ? "Data belum dialirkan."
+        : "Data belum dialirkan. Data produsen belum tersedia.";
+    case "diperiksa":
+      return `Sedang dicek sistem sejak ${formatClock(p.checkStartedAt)}.`;
+    case "gagal":
+      return "Pengecekan gagal. Silakan periksa ulang.";
+    case "error":
+      return "Ada error teknis. Cek detailnya di Dashboard Looker.";
+    case "menunggu":
+      return "Data lolos pengecekan. Silakan tinjau substansinya.";
+    case "ditolak":
+      return `Alasan: ${p.rejectReason}`;
+    case "disetujui":
+      return "Data siap dialirkan ke preview.";
+  }
+}
+
+export function PengecekanData() {
+  const { state, dispatch } = useKonsol();
+  const [dialog, setDialog] = useState<DialogState>(null);
+  const [reason, setReason] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
+  const reasonId = useId();
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const total = state.producers.length;
+  const approved = approvedCount(state);
+  const decisions = decisionCount(state);
+  const checking = isChecking(state);
+  const view = previewView(state);
+  const pending = state.producers.filter((p) => p.status !== "disetujui");
+  const needAction = state.producers.filter(
+    (p) =>
+      p.status === "menunggu" || p.status === "gagal" || p.status === "error",
+  ).length;
+  const target =
+    dialog && "id" in dialog
+      ? state.producers.find((p) => p.id === dialog.id)
+      : undefined;
+
+  const close = () => {
+    setDialog(null);
+    setReason("");
+  };
+  const now = () => new Date().toISOString();
+
+  /** Aksi yang hanya boleh dilakukan Pusdatin yang berwenang. */
+  const guarded = (action: () => void) => {
+    if (!state.authorized) {
+      setDialog({ kind: "akses" });
+      return;
+    }
+    action();
+  };
+
+  const alirkan = () => {
+    close();
+    dispatch({ type: "alirkan", at: now() });
+    setToast("Data dialirkan. Sistem sedang mengecek setiap produsen.");
+  };
+
+  const lookerHref = (p: Producer) =>
+    `${LOOKER_URL}?data_owner=${encodeURIComponent(p.name)}&tahun=${state.year}`;
+
+  const alirkanHint = state.confirmed
+    ? "Tahap sudah dikonfirmasi. Pilih Ubah Data untuk mengalirkan ulang."
+    : checking
+      ? "Menunggu pengecekan sistem selesai."
+      : null;
+
+  return (
+    <>
+      <KonsolPageHeader
+        eyebrow="Pengecekan Data"
+        title="Data Rapor Pendidikan"
+        image="/assets/konsol/img-magnifying-glass-identify.svg"
+      />
+
+      <div className={styles.content}>
+        <div className={styles.year}>
+          <label htmlFor="tahun-data" className={styles.yearLabel}>
+            Pilih Konsol (Tahun Data)
+          </label>
+          <select
+            id="tahun-data"
+            className={styles.select}
+            defaultValue={state.year}
+          >
+            <option value={state.year}>Rapor Pendidikan {state.year}</option>
+          </select>
+        </div>
+
+        {state.confirmed ? (
+          <div className={styles.locked} role="status">
+            <LockClosedIcon width={24} height={24} aria-hidden="true" />
+            <p>
+              Proses Pengecekan Data telah berhasil dikonfirmasi pada{" "}
+              <b>{formatTime(state.confirmedAt)}</b>. Pilih Ubah Data untuk
+              mengalirkan atau menyetujui data lagi.
+            </p>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.secondary}`}
+              onClick={() => dispatch({ type: "unlock" })}
+            >
+              Ubah Data
+            </button>
+          </div>
+        ) : null}
+
+        <section className={ui.panel} aria-labelledby="panel-alirkan">
+          <div className={styles.panelMain}>
+            <h2 id="panel-alirkan" className={ui.panelTitle}>
+              Alirkan data dari Pusdatin
+            </h2>
+            <p className={ui.panelText}>
+              Tarik data terbaru semua produsen. Sistem akan mengecek error
+              teknis dan kecocokan metadata.
+            </p>
+            <div className={styles.progress}>
+              <progress
+                className={styles.bar}
+                value={approved}
+                max={total}
+                aria-label="Produsen disetujui"
+              />
+              <p className={styles.summary}>
+                <b>
+                  {approved}/{total}
+                </b>{" "}
+                produsen disetujui
+                {needAction > 0 ? (
+                  <span className={styles.attention}>
+                    {" "}
+                    · {needAction} perlu tindakan
+                  </span>
+                ) : null}
+              </p>
+            </div>
+          </div>
+          <div className={styles.panelAction}>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.primary}`}
+              disabled={state.confirmed || checking}
+              aria-describedby={alirkanHint ? "alirkan-hint" : undefined}
+              onClick={() =>
+                guarded(() =>
+                  decisions > 0 ? setDialog({ kind: "alirkan" }) : alirkan(),
+                )
+              }
+            >
+              <ArrowPathIcon width={20} height={20} aria-hidden="true" />
+              Alirkan Data
+            </button>
+            {alirkanHint ? (
+              <p id="alirkan-hint" className={styles.hint}>
+                {alirkanHint}
+              </p>
+            ) : null}
+          </div>
+        </section>
+
+        <ul className={styles.grid}>
+          {state.producers.map((p) => {
+            const decided = p.status === "disetujui" || p.status === "ditolak";
+            const decisionLabel =
+              p.status === "ditolak" ? "Ditolak" : "Disetujui";
+            const noLookData = p.status === "belum" || p.status === "diperiksa";
+            return (
+              <li key={p.id} className={styles.card}>
+                <div className={styles.cardBody}>
+                  <div className={styles.cardHead}>
+                    <h3 className={styles.name}>{p.name}</h3>
+                    <StatusBadge status={p.status} />
+                  </div>
+                  <dl className={styles.times}>
+                    <dt>Terakhir dialirkan</dt>
+                    <dd>{formatTime(p.dialirkanAt)}</dd>
+                    <dt>Terakhir dicek sistem</dt>
+                    <dd>{formatTime(p.dicekAt)}</dd>
+                    {decided ? (
+                      <>
+                        <dt>{decisionLabel} oleh</dt>
+                        <dd className={styles.wrap}>{p.decidedBy}</dd>
+                        <dt>{decisionLabel} pada</dt>
+                        <dd>{formatTime(p.decidedAt)}</dd>
+                      </>
+                    ) : null}
+                  </dl>
+                  <p className={`${styles.callout} ${tone[p.status]}`}>
+                    <span className={ui.srOnly}>{statusLabel[p.status]}: </span>
+                    {message(p)}
+                  </p>
+                  {p.history.length > 0 ? (
+                    <button
+                      type="button"
+                      className={styles.link}
+                      onClick={() => setDialog({ kind: "riwayat", id: p.id })}
+                    >
+                      Lihat riwayat
+                    </button>
+                  ) : null}
+                </div>
+
+                <div className={styles.footer}>
+                  {noLookData ? (
+                    <button
+                      type="button"
+                      className={`${ui.btn} ${ui.secondary}`}
+                      disabled
+                      title={
+                        p.status === "belum"
+                          ? "Alirkan data dulu untuk melihat data."
+                          : "Data bisa dilihat setelah pengecekan selesai."
+                      }
+                    >
+                      Lihat Data
+                    </button>
+                  ) : (
+                    <a
+                      className={`${ui.btn} ${ui.secondary}`}
+                      href={lookerHref(p)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Lihat Data
+                      <span className={ui.srOnly}> (tab baru)</span>
+                    </a>
+                  )}
+                  <div className={styles.actions}>
+                    {p.status === "gagal" ? (
+                      <button
+                        type="button"
+                        className={`${ui.btn} ${ui.primary}`}
+                        disabled={state.confirmed}
+                        onClick={() =>
+                          guarded(() => {
+                            dispatch({
+                              type: "periksaUlang",
+                              id: p.id,
+                              at: now(),
+                            });
+                            setToast(`${p.name} sedang diperiksa ulang.`);
+                          })
+                        }
+                      >
+                        Periksa Ulang
+                      </button>
+                    ) : null}
+                    {p.status === "error" ? (
+                      <a
+                        className={`${ui.btn} ${ui.primary}`}
+                        href={lookerHref(p)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Lihat Detail Error
+                        <ArrowTopRightOnSquareIcon
+                          width={16}
+                          height={16}
+                          aria-hidden="true"
+                        />
+                        <span className={ui.srOnly}> (tab baru)</span>
+                      </a>
+                    ) : null}
+                    {p.status === "menunggu" ? (
+                      <>
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.danger}`}
+                          disabled={state.confirmed}
+                          onClick={() =>
+                            guarded(() =>
+                              setDialog({ kind: "tolak", id: p.id }),
+                            )
+                          }
+                        >
+                          Tolak
+                        </button>
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.primary}`}
+                          disabled={state.confirmed}
+                          onClick={() =>
+                            guarded(() =>
+                              setDialog({ kind: "setujui", id: p.id }),
+                            )
+                          }
+                        >
+                          Setujui
+                        </button>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <section className={ui.panel} aria-labelledby="panel-preview">
+          <div>
+            <h2 id="panel-preview" className={ui.panelTitle}>
+              Alirkan ke preview:{" "}
+              {view === "belum-bisa" ? "Belum bisa" : "Siap"}
+            </h2>
+            <p className={ui.panelText}>
+              {view === "belum-bisa"
+                ? `Semua produsen harus disetujui dulu. Belum disetujui: ${pending
+                    .map((p) => p.name)
+                    .join(", ")}.`
+                : "Semua produsen sudah disetujui. Alirkan ke preview dari Beranda."}
+            </p>
+          </div>
+          <Link href="/konsol" className={`${ui.btn} ${ui.secondary}`}>
+            Buka Beranda
+          </Link>
+        </section>
+
+        <SimulationPanel />
+      </div>
+
+      {toast ? (
+        <div className={styles.toast} role="status" aria-live="polite">
+          {toast}
+        </div>
+      ) : null}
+
+      <Dialog
+        open={dialog?.kind === "alirkan"}
+        onClose={close}
+        dismissOnOverlay={false}
+        title="Alirkan ulang semua data?"
+        footer={
+          <>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.secondary}`}
+              onClick={close}
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.primary}`}
+              onClick={alirkan}
+            >
+              Alirkan Data
+            </button>
+          </>
+        }
+      >
+        <p>
+          Semua data akan dicek ulang. {decisions} persetujuan/penolakan akan
+          dibatalkan.
+        </p>
+      </Dialog>
+
+      <Dialog
+        open={dialog?.kind === "setujui"}
+        onClose={close}
+        title={`Setujui data ${target?.name ?? ""}?`}
+        footer={
+          <>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.secondary}`}
+              onClick={close}
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.primary}`}
+              onClick={() => {
+                if (target) {
+                  dispatch({ type: "setujui", id: target.id, at: now() });
+                  setToast(`Data ${target.name} disetujui.`);
+                }
+                close();
+              }}
+            >
+              Setujui
+            </button>
+          </>
+        }
+      >
+        <p>Data akan ditandai disetujui.</p>
+      </Dialog>
+
+      <Dialog
+        open={dialog?.kind === "tolak"}
+        onClose={close}
+        dismissOnOverlay={false}
+        title={`Tolak data ${target?.name ?? ""}?`}
+        footer={
+          <>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.secondary}`}
+              onClick={close}
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.danger}`}
+              disabled={!reason.trim()}
+              onClick={() => {
+                if (target) {
+                  dispatch({ type: "tolak", id: target.id, at: now(), reason });
+                  setToast(`Data ${target.name} ditolak.`);
+                }
+                close();
+              }}
+            >
+              Tolak
+            </button>
+          </>
+        }
+      >
+        <p>Tulis alasan agar produsen tahu apa yang perlu diperbaiki.</p>
+        <div className={styles.field}>
+          <label htmlFor={reasonId} className={styles.fieldLabel}>
+            Alasan
+          </label>
+          <textarea
+            id={reasonId}
+            className={styles.textarea}
+            rows={4}
+            value={reason}
+            required
+            autoFocus
+            onChange={(event) => setReason(event.target.value)}
+          />
+        </div>
+      </Dialog>
+
+      <Dialog
+        open={dialog?.kind === "riwayat"}
+        onClose={close}
+        title={`Riwayat ${target?.name ?? ""}`}
+        footer={
+          <button
+            type="button"
+            className={`${ui.btn} ${ui.secondary}`}
+            onClick={close}
+          >
+            Tutup
+          </button>
+        }
+      >
+        <ol className={styles.history}>
+          {target?.history
+            .slice()
+            .reverse()
+            .map((entry, index) => (
+              <li key={`${entry.at}-${index}`}>
+                <div className={styles.historyHead}>
+                  {entry.status === "dibatalkan" ? (
+                    <b>Dibatalkan</b>
+                  ) : (
+                    <StatusBadge status={entry.status} />
+                  )}
+                  <span>{formatTime(entry.at)}</span>
+                </div>
+                <p>
+                  {entry.by}
+                  {entry.note ? ` · ${entry.note}` : ""}
+                </p>
+              </li>
+            ))}
+        </ol>
+      </Dialog>
+
+      <Dialog
+        open={dialog?.kind === "akses"}
+        onClose={close}
+        title="Anda Tidak Memiliki Akses"
+        footer={
+          <button
+            type="button"
+            className={`${ui.btn} ${ui.primary}`}
+            onClick={close}
+          >
+            Mengerti
+          </button>
+        }
+      >
+        <p>Hanya Pusdatin yang berwenang yang dapat melakukan aksi ini.</p>
+      </Dialog>
+    </>
+  );
+}

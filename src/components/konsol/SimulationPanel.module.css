@@ -1,0 +1,73 @@
+.panel {
+  background: var(--sd-white);
+  border: 1px dashed var(--sd-border-subdued);
+  border-radius: var(--sd-radius-md);
+}
+
+.summary {
+  padding: 16px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px 24px;
+}
+
+.note {
+  margin: 0;
+  color: var(--sd-text-subdued);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+
+.table th,
+.table td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--sd-modal-footer-border);
+}
+
+.table thead th {
+  color: var(--sd-text-subdued);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.select {
+  height: 36px;
+  padding: 0 8px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-border-default);
+  border-radius: var(--sd-radius-sm);
+  font: inherit;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
