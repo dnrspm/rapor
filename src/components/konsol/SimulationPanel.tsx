@@ -47,7 +47,7 @@ export function PrototypeBar() {
     };
   }, [open]);
 
-  const small = `${ui.btn} ${ui.sm} ${ui.secondary}`;
+  const small = `${ui.btn} ${ui.sm} ${ui.inverse}`;
 
   return (
     <div

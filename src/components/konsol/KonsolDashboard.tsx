@@ -47,10 +47,10 @@ export function KonsolDashboard() {
           </dl>
           <div className={styles.actions}>
             <Link href="/unduh" className={styles.secondary}>
-              Lihat Unduhan
+              Buka Unduhan
             </Link>
             <Link href="/ringkasan" className={styles.primary}>
-              Lihat Rapor
+              Buka Rapor
             </Link>
           </div>
         </div>

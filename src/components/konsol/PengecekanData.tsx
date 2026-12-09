@@ -234,7 +234,9 @@ export function PengecekanData() {
                 <div className={styles.cardBody}>
                   <div className={styles.cardHead}>
                     <h3 className={styles.name}>{p.name}</h3>
-                    <StatusBadge status={p.status} />
+                    <div className={styles.badgeRow}>
+                      <StatusBadge status={p.status} />
+                    </div>
                   </div>
                   <dl className={styles.times}>
                     <dt>Terakhir dialirkan</dt>
@@ -260,7 +262,7 @@ export function PengecekanData() {
                       className={styles.link}
                       onClick={() => setDialog({ kind: "riwayat", id: p.id })}
                     >
-                      Lihat riwayat
+                      Tampilkan riwayat
                     </button>
                   ) : null}
                 </div>
@@ -273,11 +275,11 @@ export function PengecekanData() {
                       disabled
                       title={
                         p.status === "belum"
-                          ? "Alirkan data dulu untuk melihat data."
-                          : "Data bisa dilihat setelah pengecekan selesai."
+                          ? "Alirkan data dulu untuk menampilkan data."
+                          : "Data bisa ditampilkan setelah pengecekan selesai."
                       }
                     >
-                      Lihat Data
+                      Tampilkan Data
                     </button>
                   ) : (
                     <a
@@ -286,7 +288,7 @@ export function PengecekanData() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Lihat Data
+                      Tampilkan Data
                       <span className={ui.srOnly}> (tab baru)</span>
                     </a>
                   )}
@@ -317,7 +319,7 @@ export function PengecekanData() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Lihat Detail Error
+                        Cek Detail Error
                         <ArrowTopRightOnSquareIcon
                           width={16}
                           height={16}

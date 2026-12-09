@@ -176,7 +176,7 @@ export function BerandaCard() {
           ) : null}
           {view === "berhasil" ? (
             <Link href="/ringkasan" className={`${ui.btn} ${ui.ultimate}`}>
-              Lihat Preview
+              Buka Preview
             </Link>
           ) : (
             <button

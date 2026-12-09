@@ -1,17 +1,16 @@
-/* Bilah prototipe: menempel di paling atas, di atas navbar. */
+/* Bilah prototipe: hitam, di paling atas halaman (tidak menempel saat gulir). */
 .bar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 60;
-  background: var(--sd-yellow-0);
-  border-bottom: 1px solid var(--sd-yellow-10);
+  background: var(--sd-gray-90);
+  color: var(--sd-white);
 }
 
 .row {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: calc(var(--proto-bar) - 1px);
+  height: 44px;
   padding: 0 48px;
   overflow-x: auto;
 }
@@ -19,6 +18,7 @@
 .tag {
   padding: 2px 8px;
   background: var(--sd-badge-warning);
+  color: var(--sd-gray-90);
   border-radius: var(--sd-radius-pill);
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
@@ -28,7 +28,7 @@
 
 .label {
   margin-right: 4px;
-  color: var(--sd-text-subdued);
+  color: var(--sd-gray-10);
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
   white-space: nowrap;
@@ -51,10 +51,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: calc(100vh - var(--proto-bar));
+  max-height: calc(100vh - 44px);
   padding: 16px 48px 24px;
   overflow-y: auto;
   background: var(--sd-white);
+  color: var(--sd-text-default);
   border-bottom: 1px solid var(--sd-modal-border);
   box-shadow: var(--sd-elevation-06);
 }

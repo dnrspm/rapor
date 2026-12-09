@@ -86,6 +86,27 @@
   background: var(--sd-gray-10);
 }
 
+/* Secondary inversi: untuk latar gelap (teks dan garis putih) */
+.inverse {
+  background: transparent;
+  border-color: var(--sd-white);
+  color: var(--sd-white);
+}
+
+.inverse:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.inverse:active:not(:disabled):not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.inverse:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--sd-gray-90),
+    0 0 0 4px var(--sd-white);
+}
+
 /* Destructive-secondary: outline merah (Tolak di kartu) */
 .danger {
   background: transparent;
