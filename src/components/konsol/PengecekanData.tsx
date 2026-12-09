@@ -198,18 +198,18 @@ export function PengecekanData() {
               Tarik data terbaru semua produsen. Sistem akan mengecek error
               teknis dan kecocokan metadata.
             </p>
-            <p className={styles.summary}>
-              <b>
-                {approved}/{total}
-              </b>{" "}
-              produsen disetujui
-              {needAction > 0 ? (
-                <span className={styles.attention}>
-                  {" "}
-                  · {needAction} perlu tindakan
-                </span>
-              ) : null}
-            </p>
+            <dl className={styles.summary}>
+              <dt>Persetujuan</dt>
+              <dd>
+                {approved} dari {total} produsen disetujui
+                {!ringkas && needAction > 0 ? (
+                  <span className={styles.attention}>
+                    {" "}
+                    · {needAction} perlu tindakan
+                  </span>
+                ) : null}
+              </dd>
+            </dl>
           </div>
           <div className={styles.panelAction}>
             <button
