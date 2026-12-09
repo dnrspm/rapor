@@ -198,44 +198,18 @@ export function PengecekanData() {
               Tarik data terbaru semua produsen. Sistem akan mengecek error
               teknis dan kecocokan metadata.
             </p>
-            <div className={styles.progress}>
-              <progress
-                className={styles.bar}
-                value={approved}
-                max={total}
-                aria-label="Produsen disetujui"
-              />
-              <p className={styles.summary}>
-                <b>
-                  {approved}/{total}
-                </b>{" "}
-                produsen disetujui
-                {needAction > 0 ? (
-                  ringkas ? (
-                    <>
-                      {" · "}
-                      <button
-                        type="button"
-                        className={`${styles.attention} ${styles.filterToggle}`}
-                        aria-pressed={filtering}
-                        onClick={() =>
-                          setFilter(filtering ? "semua" : "tindakan")
-                        }
-                      >
-                        {filtering
-                          ? "Tampilkan semua"
-                          : `${needAction} perlu tindakan`}
-                      </button>
-                    </>
-                  ) : (
-                    <span className={styles.attention}>
-                      {" "}
-                      · {needAction} perlu tindakan
-                    </span>
-                  )
-                ) : null}
-              </p>
-            </div>
+            <p className={styles.summary}>
+              <b>
+                {approved}/{total}
+              </b>{" "}
+              produsen disetujui
+              {needAction > 0 ? (
+                <span className={styles.attention}>
+                  {" "}
+                  · {needAction} perlu tindakan
+                </span>
+              ) : null}
+            </p>
           </div>
           <div className={styles.panelAction}>
             <button
@@ -259,6 +233,34 @@ export function PengecekanData() {
             ) : null}
           </div>
         </section>
+
+        {ringkas ? (
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="Filter produsen"
+          >
+            {(
+              [
+                ["semua", "Semua produsen", total],
+                ["tindakan", "Perlu tindakan", needAction],
+              ] as const
+            ).map(([key, label, count]) => {
+              const active = key === "tindakan" ? filtering : !filtering;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.chip} ${active ? styles.chipOn : ""}`}
+                  aria-pressed={active}
+                  onClick={() => setFilter(key)}
+                >
+                  {label} <span className={styles.chipCount}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
 
         <ul className={`${styles.grid} ${ringkas ? styles.gridSub : ""}`}>
           {shown.map((p) => {

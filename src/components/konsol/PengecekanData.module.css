@@ -313,37 +313,6 @@
   min-width: 0;
 }
 
-.progress {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 360px;
-  margin-top: 12px;
-}
-
-.bar {
-  width: 100%;
-  height: 8px;
-  appearance: none;
-  border: 0;
-  border-radius: var(--sd-radius-pill);
-  overflow: hidden;
-  background: var(--sd-gray-5);
-}
-
-.bar::-webkit-progress-bar {
-  background: var(--sd-gray-5);
-}
-
-.bar::-webkit-progress-value {
-  background: var(--sd-green-60);
-  transition: width 200ms ease;
-}
-
-.bar::-moz-progress-bar {
-  background: var(--sd-green-60);
-}
-
 .attention {
   color: var(--sd-text-warning);
   font-weight: 600;
@@ -394,14 +363,55 @@
   font-weight: 400;
 }
 
+/* Chip filter Seragam (small): 4x12, teks 14/20 semibold, pill. */
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 16px;
 }
 
-.filterOn {
+.chip {
+  padding: 4px 12px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-50);
+  border-radius: var(--sd-radius-pill);
+  color: var(--sd-gray-90);
+  font: inherit;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--sd-gray-5);
+}
+
+.chip:active {
   background: var(--sd-gray-10);
-  border-color: var(--sd-gray-90);
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--sd-white),
+    0 0 0 4px var(--sd-blue-50);
+}
+
+.chipOn {
+  background: var(--sd-blue-0);
+  border-color: var(--sd-blue-70);
+  color: var(--sd-blue-70);
+}
+
+.chipOn:hover {
+  background: var(--sd-blue-10);
+  border-color: var(--sd-blue-80);
+}
+
+.chipCount {
+  font-weight: 400;
 }
 
 .empty {
@@ -555,26 +565,4 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-/* Teks "n perlu tindakan" yang bisa diklik untuk menyaring kartu. */
-.filterToggle {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.filterToggle:hover {
-  text-decoration-thickness: 2px;
-}
-
-.filterToggle:focus-visible {
-  outline: 2px solid var(--sd-interactive-focused);
-  outline-offset: 2px;
-  border-radius: 2px;
 }
