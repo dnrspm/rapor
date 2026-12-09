@@ -370,46 +370,20 @@ export function PengecekanData() {
                         </div>
                       ) : null}
                       {decided ? (
-                        <div>
-                          <dt>{decisionLabel} oleh</dt>
-                          <dd className={styles.wrap}>
-                            {p.decidedBy}
-                            <span className={styles.sub}>
-                              {formatTime(p.decidedAt)}
-                            </span>
-                          </dd>
-                        </div>
+                        <>
+                          <div>
+                            <dt>{decisionLabel} oleh</dt>
+                            <dd className={styles.wrap}>{p.decidedBy}</dd>
+                          </div>
+                          <div>
+                            <dt>{decisionLabel} pada</dt>
+                            <dd>{formatTime(p.decidedAt)}</dd>
+                          </div>
+                        </>
                       ) : null}
                     </dl>
                   </div>
-                  <div className={`${styles.rLinks} ${styles.links}`}>
-                    {noLookData ? (
-                      <span
-                        className={styles.linkOff}
-                        title={
-                          p.status === "belum"
-                            ? "Alirkan data dulu untuk menampilkan data."
-                            : "Data bisa ditampilkan setelah pengecekan selesai."
-                        }
-                      >
-                        Tampilkan Data
-                      </span>
-                    ) : (
-                      <a
-                        className={styles.linkA}
-                        href={lookerHref(p)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Tampilkan Data
-                        <ArrowTopRightOnSquareIcon
-                          width={14}
-                          height={14}
-                          aria-hidden="true"
-                        />
-                        <span className={ui.srOnly}> (tab baru)</span>
-                      </a>
-                    )}
+                  <div className={styles.rLinks}>
                     {p.history.length > 0 ? (
                       <button
                         type="button"
@@ -420,11 +394,33 @@ export function PengecekanData() {
                       </button>
                     ) : null}
                   </div>
-                  {attention ? (
-                    <div className={`${styles.rFoot} ${styles.footer}`}>
-                      {actionsNode}
-                    </div>
-                  ) : null}
+                  <div className={`${styles.rFoot} ${styles.footer}`}>
+                    {noLookData ? (
+                      <button
+                        type="button"
+                        className={`${ui.btn} ${ui.secondary}`}
+                        disabled
+                        title={
+                          p.status === "belum"
+                            ? "Alirkan data dulu untuk menampilkan data."
+                            : "Data bisa ditampilkan setelah pengecekan selesai."
+                        }
+                      >
+                        Tampilkan Data
+                      </button>
+                    ) : (
+                      <a
+                        className={`${ui.btn} ${ui.secondary}`}
+                        href={lookerHref(p)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Tampilkan Data
+                        <span className={ui.srOnly}> (tab baru)</span>
+                      </a>
+                    )}
+                    {attention ? actionsNode : null}
+                  </div>
                 </li>
               );
             }
