@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import {
   ArrowPathIcon,
   ArrowTopRightOnSquareIcon,
@@ -50,12 +50,10 @@ const tone: Record<ProducerStatus, string> = {
   disetujui: styles.toneSuccess,
 };
 
-function message(p: Producer) {
+function message(p: Producer): ReactNode {
   switch (p.status) {
     case "belum":
-      return p.hasData
-        ? "Data belum dialirkan."
-        : "Data belum dialirkan. Data produsen belum tersedia.";
+      return "Data belum dialirkan.";
     case "diperiksa":
       return `Sedang dicek sistem sejak ${formatClock(p.checkStartedAt)}.`;
     case "gagal":
@@ -65,7 +63,11 @@ function message(p: Producer) {
     case "menunggu":
       return "Data lolos pengecekan. Silakan tinjau substansinya.";
     case "ditolak":
-      return `Alasan: ${p.rejectReason}`;
+      return (
+        <>
+          <strong>Alasan:</strong> {p.rejectReason}
+        </>
+      );
     case "disetujui":
       return "Data siap dialirkan ke preview.";
   }

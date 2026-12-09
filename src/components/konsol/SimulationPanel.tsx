@@ -24,24 +24,31 @@ export function SimulationPanel() {
       <summary className={styles.summary}>Kontrol simulasi (prototipe)</summary>
       <div className={styles.body}>
         <p className={styles.note}>
-          Pilih hasil pengecekan setiap produsen sebelum menekan Alirkan Data. Hasil asli
-          datang dari tim data.
+          Pilih hasil pengecekan setiap produsen sebelum menekan Alirkan Data.
+          Hasil asli datang dari tim data.
         </p>
 
         <div className={styles.row}>
           <button
             type="button"
             className={`${ui.btn} ${ui.secondary}`}
-            onClick={() => dispatch({ type: "preset", name: "campuran" })}
+            onClick={() => dispatch({ type: "preset", name: "awal" })}
           >
-            Skenario campuran
+            Awal (belum dialirkan)
           </button>
           <button
             type="button"
             className={`${ui.btn} ${ui.secondary}`}
-            onClick={() => dispatch({ type: "preset", name: "lolos" })}
+            onClick={() => dispatch({ type: "preset", name: "campuran" })}
           >
-            Semua lolos
+            Campuran
+          </button>
+          <button
+            type="button"
+            className={`${ui.btn} ${ui.secondary}`}
+            onClick={() => dispatch({ type: "preset", name: "disetujui" })}
+          >
+            Semua disetujui
           </button>
           <button
             type="button"
@@ -63,7 +70,6 @@ export function SimulationPanel() {
           <thead>
             <tr>
               <th scope="col">Produsen</th>
-              <th scope="col">Data tersedia</th>
               <th scope="col">Hasil pengecekan</th>
             </tr>
           </thead>
@@ -71,20 +77,6 @@ export function SimulationPanel() {
             {state.producers.map((p) => (
               <tr key={p.id}>
                 <th scope="row">{p.name}</th>
-                <td>
-                  <input
-                    type="checkbox"
-                    aria-label={`Data ${p.name} tersedia`}
-                    checked={p.hasData}
-                    onChange={(e) =>
-                      dispatch({
-                        type: "setProducer",
-                        id: p.id,
-                        patch: { hasData: e.target.checked },
-                      })
-                    }
-                  />
-                </td>
                 <td>
                   <select
                     aria-label={`Hasil pengecekan ${p.name}`}
@@ -116,7 +108,10 @@ export function SimulationPanel() {
               type="checkbox"
               checked={state.confirmed}
               onChange={(e) =>
-                dispatch({ type: "config", patch: { confirmed: e.target.checked } })
+                dispatch({
+                  type: "config",
+                  patch: { confirmed: e.target.checked },
+                })
               }
             />
             Tahap Pengecekan Data sudah dikonfirmasi (terkunci)
@@ -126,7 +121,10 @@ export function SimulationPanel() {
               type="checkbox"
               checked={state.authorized}
               onChange={(e) =>
-                dispatch({ type: "config", patch: { authorized: e.target.checked } })
+                dispatch({
+                  type: "config",
+                  patch: { authorized: e.target.checked },
+                })
               }
             />
             Pengguna adalah Pusdatin yang berwenang

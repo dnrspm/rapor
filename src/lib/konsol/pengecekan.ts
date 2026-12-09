@@ -27,8 +27,6 @@ export type HistoryEntry = {
 export type Producer = {
   id: string;
   name: string;
-  /** Data produsen sudah tersedia di Pusdatin. */
-  hasData: boolean;
   /** Hasil pengecekan yang disimulasikan saat data dialirkan. */
   sim: SimOutcome;
   status: ProducerStatus;
@@ -89,26 +87,31 @@ const PRODUCER_NAMES = [
 
 const slug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
-export type Preset = "campuran" | "lolos";
+/** Skenario awal, seperti pada prototipe produk. */
+export type Preset = "awal" | "campuran" | "disetujui";
 
-const presets: Record<Preset, { hasData: boolean; sim: SimOutcome }[]> = {
-  // Skenario campuran seperti pada mockup PRD.
-  campuran: [
-    { hasData: true, sim: "lolos" },
-    { hasData: true, sim: "lolos" },
-    { hasData: true, sim: "lolos" },
-    { hasData: true, sim: "error" },
-    { hasData: false, sim: "lolos" },
-    { hasData: true, sim: "gagal" },
-  ],
-  lolos: PRODUCER_NAMES.map(() => ({ hasData: true, sim: "lolos" as const })),
-};
+/** Hasil pengecekan simulasi saat data dialirkan; produsen lain lolos. */
+const SIMS: SimOutcome[] = [
+  "lolos",
+  "lolos",
+  "error",
+  "lolos",
+  "gagal",
+  "lolos",
+];
 
 function makeProducers(preset: Preset): Producer[] {
-  return PRODUCER_NAMES.map((name, i) => ({
+  const today = new Date();
+  /** Waktu hari ini pada jam dan menit tertentu (ISO). */
+  const at = (h: number, m: number) => {
+    const d = new Date(today);
+    d.setHours(h, m, 0, 0);
+    return d.toISOString();
+  };
+  const base = (name: string, i: number): Producer => ({
     id: slug(name),
     name,
-    ...presets[preset][i],
+    sim: SIMS[i],
     status: "belum",
     dialirkanAt: null,
     checkStartedAt: null,
@@ -117,7 +120,141 @@ function makeProducers(preset: Preset): Producer[] {
     decidedBy: null,
     rejectReason: null,
     history: [],
-  }));
+  });
+  const flowed = (p: Producer, checked: string | null): Producer => ({
+    ...p,
+    dialirkanAt: at(8, 30),
+    dicekAt: checked,
+    history: [
+      { at: at(8, 30), status: "diperiksa", by: ACTOR, note: "Data dialirkan" },
+    ],
+  });
+
+  return PRODUCER_NAMES.map((name, i) => {
+    const p = base(name, i);
+    if (preset === "awal") return p;
+    if (preset === "disetujui") {
+      return {
+        ...flowed(p, at(8, 42)),
+        status: "disetujui" as const,
+        decidedAt: at(10, 5),
+        decidedBy: ACTOR,
+        history: [
+          {
+            at: at(8, 30),
+            status: "diperiksa" as const,
+            by: ACTOR,
+            note: "Data dialirkan",
+          },
+          { at: at(8, 42), status: "menunggu" as const, by: SYSTEM },
+          { at: at(10, 5), status: "disetujui" as const, by: ACTOR },
+        ],
+      };
+    }
+    // Campuran: setiap status ada, kecuali yang sedang diperiksa berjalan sungguhan.
+    switch (name) {
+      case "GTK PAUD":
+        return {
+          ...flowed(p, at(8, 41)),
+          status: "disetujui" as const,
+          decidedAt: at(9, 20),
+          decidedBy: ACTOR,
+          history: [
+            {
+              at: at(8, 30),
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+            { at: at(8, 41), status: "menunggu" as const, by: SYSTEM },
+            { at: at(9, 20), status: "disetujui" as const, by: ACTOR },
+          ],
+        };
+      case "GTK Dasmen":
+        return {
+          ...flowed(p, at(8, 44)),
+          status: "menunggu" as const,
+          history: [
+            {
+              at: at(8, 30),
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+            { at: at(8, 44), status: "menunggu" as const, by: SYSTEM },
+          ],
+        };
+      case "Pusmendik PAUD":
+        return {
+          ...flowed(p, at(8, 47)),
+          status: "error" as const,
+          history: [
+            {
+              at: at(8, 30),
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+            { at: at(8, 47), status: "error" as const, by: SYSTEM },
+          ],
+        };
+      case "Pusmendik Dasmen":
+        return {
+          ...flowed(p, at(8, 45)),
+          status: "ditolak" as const,
+          decidedAt: at(9, 35),
+          decidedBy: ACTOR,
+          rejectReason: "Nilai indikator A.1 jenjang SMP turun lebih dari 40%.",
+          history: [
+            {
+              at: at(8, 30),
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+            { at: at(8, 45), status: "menunggu" as const, by: SYSTEM },
+            {
+              at: at(9, 35),
+              status: "ditolak" as const,
+              by: ACTOR,
+              note: "Nilai indikator A.1 jenjang SMP turun lebih dari 40%.",
+            },
+          ],
+        };
+      case "PDM PAUD":
+        return {
+          ...flowed(p, null),
+          status: "gagal" as const,
+          history: [
+            {
+              at: at(8, 30),
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+            { at: at(8, 36), status: "gagal" as const, by: SYSTEM },
+          ],
+        };
+      default: {
+        // PDM Dasmen: sedang diperiksa sejak sekarang, selesai lewat simulasi.
+        const started = new Date().toISOString();
+        return {
+          ...p,
+          status: "diperiksa" as const,
+          dialirkanAt: started,
+          checkStartedAt: started,
+          history: [
+            {
+              at: started,
+              status: "diperiksa" as const,
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+          ],
+        };
+      }
+    }
+  });
 }
 
 const idlePreview: PreviewState = {
@@ -128,7 +265,7 @@ const idlePreview: PreviewState = {
   stale: false,
 };
 
-export function initialState(preset: Preset = "campuran"): KonsolState {
+export function initialState(preset: Preset = "awal"): KonsolState {
   return {
     year: 2027,
     producers: makeProducers(preset),
@@ -152,9 +289,11 @@ export type Action =
   | { type: "metadataBerubah" }
   | {
       type: "config";
-      patch: Partial<Pick<KonsolState, "confirmed" | "authorized" | "previewSim">>;
+      patch: Partial<
+        Pick<KonsolState, "confirmed" | "authorized" | "previewSim">
+      >;
     }
-  | { type: "setProducer"; id: string; patch: Partial<Pick<Producer, "sim" | "hasData">> }
+  | { type: "setProducer"; id: string; patch: Partial<Pick<Producer, "sim">> }
   | { type: "preset"; name: Preset };
 
 const mapProducer = (
@@ -167,8 +306,9 @@ const mapProducer = (
 });
 
 export function decisionCount(state: KonsolState) {
-  return state.producers.filter((p) => p.status === "disetujui" || p.status === "ditolak")
-    .length;
+  return state.producers.filter(
+    (p) => p.status === "disetujui" || p.status === "ditolak",
+  ).length;
 }
 
 export function approvedCount(state: KonsolState) {
@@ -178,11 +318,14 @@ export function approvedCount(state: KonsolState) {
 export const isChecking = (state: KonsolState) =>
   state.producers.some((p) => p.status === "diperiksa");
 
-export type PreviewView = "belum-bisa" | "siap" | "sedang" | "berhasil" | "gagal";
+export type PreviewView =
+  "belum-bisa" | "siap" | "sedang" | "berhasil" | "gagal";
 
 export function previewView(state: KonsolState): PreviewView {
   if (state.preview.status !== "idle") return state.preview.status;
-  return approvedCount(state) === state.producers.length ? "siap" : "belum-bisa";
+  return approvedCount(state) === state.producers.length
+    ? "siap"
+    : "belum-bisa";
 }
 
 export function reduce(state: KonsolState, action: Action): KonsolState {
@@ -192,7 +335,6 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
       return {
         ...state,
         producers: state.producers.map((p) => {
-          if (!p.hasData) return p;
           const decided = p.status === "disetujui" || p.status === "ditolak";
           const history: HistoryEntry[] = [...p.history];
           if (decided) {
@@ -206,12 +348,18 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
                   : "Penolakan dibatalkan karena pengaliran ulang",
             });
           }
-          history.push({ at: action.at, status: "diperiksa", by: ACTOR, note: "Data dialirkan" });
+          history.push({
+            at: action.at,
+            status: "diperiksa",
+            by: ACTOR,
+            note: "Data dialirkan",
+          });
           return {
             ...p,
             status: "diperiksa",
             dialirkanAt: action.at,
             checkStartedAt: action.at,
+            dicekAt: null,
             decidedAt: null,
             decidedBy: null,
             rejectReason: null,
@@ -228,11 +376,16 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
       return mapProducer(state, action.id, (p) => {
         if (p.status !== "diperiksa") return p;
         const status: ProducerStatus =
-          p.sim === "lolos" ? "menunggu" : p.sim === "error" ? "error" : "gagal";
+          p.sim === "lolos"
+            ? "menunggu"
+            : p.sim === "error"
+              ? "error"
+              : "gagal";
         return {
           ...p,
           status,
-          dicekAt: action.at,
+          // Pengecekan yang gagal tidak menghasilkan waktu "terakhir dicek".
+          dicekAt: status === "gagal" ? null : action.at,
           history: [...p.history, { at: action.at, status, by: SYSTEM }],
         };
       });
@@ -246,7 +399,12 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
               checkStartedAt: action.at,
               history: [
                 ...p.history,
-                { at: action.at, status: "diperiksa", by: ACTOR, note: "Periksa ulang" },
+                {
+                  at: action.at,
+                  status: "diperiksa",
+                  by: ACTOR,
+                  note: "Periksa ulang",
+                },
               ],
             },
       );
@@ -260,7 +418,10 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
               decidedAt: action.at,
               decidedBy: ACTOR,
               rejectReason: null,
-              history: [...p.history, { at: action.at, status: "disetujui", by: ACTOR }],
+              history: [
+                ...p.history,
+                { at: action.at, status: "disetujui", by: ACTOR },
+              ],
             },
       );
     case "tolak":
@@ -275,15 +436,26 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
               rejectReason: action.reason.trim(),
               history: [
                 ...p.history,
-                { at: action.at, status: "ditolak", by: ACTOR, note: action.reason.trim() },
+                {
+                  at: action.at,
+                  status: "ditolak",
+                  by: ACTOR,
+                  note: action.reason.trim(),
+                },
               ],
             },
       );
     case "alirkanPreview":
-      if (previewView(state) !== "siap" && previewView(state) !== "gagal") return state;
+      if (previewView(state) !== "siap" && previewView(state) !== "gagal")
+        return state;
       return {
         ...state,
-        preview: { ...idlePreview, status: "sedang", startedAt: action.at, by: ACTOR },
+        preview: {
+          ...idlePreview,
+          status: "sedang",
+          startedAt: action.at,
+          by: ACTOR,
+        },
       };
     case "resolvePreview":
       if (state.preview.status !== "sedang") return state;
@@ -340,7 +512,11 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
     case "setProducer":
       return mapProducer(state, action.id, (p) => ({ ...p, ...action.patch }));
     case "preset":
-      return { ...initialState(action.name), authorized: state.authorized, previewSim: state.previewSim };
+      return {
+        ...initialState(action.name),
+        authorized: state.authorized,
+        previewSim: state.previewSim,
+      };
   }
 }
 
