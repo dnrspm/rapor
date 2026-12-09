@@ -71,6 +71,21 @@
   line-height: var(--sd-text-bodysmall-line);
 }
 
+/* Quiet: teks biru tanpa border, untuk konten yang bukan fokus halaman */
+.quiet {
+  background: transparent;
+  color: var(--sd-blue-70);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--sd-gray-0);
+  color: var(--sd-blue-80);
+}
+
+.quiet:active:not(:disabled) {
+  color: var(--sd-blue-90);
+}
+
 /* Secondary: outline */
 .secondary {
   background: transparent;

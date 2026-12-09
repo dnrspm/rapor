@@ -36,6 +36,7 @@ type DialogState =
   | { kind: "setujui"; id: string }
   | { kind: "tolak"; id: string }
   | { kind: "riwayat"; id: string }
+  | { kind: "alasan"; id: string }
   | { kind: "akses" }
   | null;
 
@@ -277,6 +278,8 @@ export function PengecekanData() {
               p.status === "ditolak" ? "Ditolak" : "Disetujui";
             const noLookData = p.status === "belum" || p.status === "diperiksa";
             const attention = needsAction(p.status);
+            const longReason =
+              p.status === "ditolak" && (p.rejectReason?.length ?? 0) > 64;
             const actionsNode = (
               <div className={styles.actions}>
                 {p.status === "gagal" ? (
@@ -345,21 +348,41 @@ export function PengecekanData() {
                 <li key={p.id} className={`${styles.card} ${styles.cardSub}`}>
                   <div className={styles.rHead}>
                     <div className={styles.cardHead}>
-                      <h3 className={styles.name}>{p.name}</h3>
+                      <div className={styles.headRow}>
+                        <h3 className={styles.name}>{p.name}</h3>
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.sm} ${ui.quiet} ${styles.headAction}`}
+                          disabled={p.history.length === 0}
+                          onClick={() =>
+                            setDialog({ kind: "riwayat", id: p.id })
+                          }
+                        >
+                          Tampilkan riwayat
+                        </button>
+                      </div>
                       <div className={styles.badgeRow}>
                         <StatusBadge status={p.status} />
                       </div>
                     </div>
-                    <p
-                      className={styles.statusMsg}
-                      title={
-                        p.status === "ditolak" && p.rejectReason
-                          ? `Alasan: ${p.rejectReason}`
-                          : undefined
-                      }
-                    >
-                      {message(p)}
-                    </p>
+                    <div className={styles.msgBox}>
+                      <p
+                        className={`${styles.statusMsg} ${longReason ? styles.clamp1 : ""}`}
+                      >
+                        {message(p)}
+                      </p>
+                      {longReason ? (
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.sm} ${ui.quiet} ${styles.moreBtn}`}
+                          onClick={() =>
+                            setDialog({ kind: "alasan", id: p.id })
+                          }
+                        >
+                          Selengkapnya
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
                   <div className={styles.rDetail}>
                     <hr className={styles.sep} />
@@ -383,18 +406,6 @@ export function PengecekanData() {
                         <dd>{decided ? formatTime(p.decidedAt) : "-"}</dd>
                       </div>
                     </dl>
-                    <hr className={styles.sep} />
-                    {p.history.length > 0 ? (
-                      <button
-                        type="button"
-                        className={styles.link}
-                        onClick={() => setDialog({ kind: "riwayat", id: p.id })}
-                      >
-                        Tampilkan riwayat
-                      </button>
-                    ) : (
-                      <span className={styles.linkOff}>Belum ada riwayat</span>
-                    )}
                   </div>
                   <div className={`${styles.rFoot} ${styles.footer}`}>
                     {noLookData ? (
@@ -710,6 +721,23 @@ export function PengecekanData() {
             onChange={(event) => setReason(event.target.value)}
           />
         </div>
+      </Dialog>
+
+      <Dialog
+        open={dialog?.kind === "alasan"}
+        onClose={close}
+        title={`Alasan penolakan ${target?.name ?? ""}`}
+        footer={
+          <button
+            type="button"
+            className={`${ui.btn} ${ui.secondary}`}
+            onClick={close}
+          >
+            Tutup
+          </button>
+        }
+      >
+        <p className={styles.reasonFull}>{target?.rejectReason}</p>
       </Dialog>
 
       <Dialog

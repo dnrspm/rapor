@@ -411,6 +411,7 @@
    footer), sejajar antar-kartu lewat subgrid. Nilai kosong ditulis "-". */
 .cardSub {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-row: span 3;
   grid-template-rows: subgrid;
   row-gap: 0;
@@ -472,4 +473,44 @@
 
 .gridSub {
   row-gap: 0;
+}
+
+/* Baris judul: nama + badge di kiri, aksi sekunder di kanan (pola header Panel) */
+.headRow {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.headAction {
+  flex: none;
+  margin-right: -8px;
+}
+
+/* Kotak pesan: dua baris selalu dicadangkan (+4px untuk tombol Selengkapnya) */
+.msgBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: calc(var(--sd-text-body-line) * 2 + 4px);
+}
+
+.msgBox .statusMsg {
+  min-height: 0;
+}
+
+.clamp1 {
+  -webkit-line-clamp: 1;
+}
+
+.moreBtn {
+  margin-left: -8px;
+}
+
+.reasonFull {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
