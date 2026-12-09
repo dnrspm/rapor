@@ -111,18 +111,23 @@
 .times {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
+}
+
+/* Label: bodysmall gray-60 */
+.times dt {
+  color: var(--sd-gray-60);
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
 }
 
-.times dt {
-  color: var(--sd-text-subdued);
-}
-
+/* Nilai: body semibold gray-90 */
 .times dd {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
+  color: var(--sd-gray-90);
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
   font-weight: 600;
 }
 
@@ -350,8 +355,7 @@
 
 .sub {
   display: block;
-  margin-top: 2px;
-  color: var(--sd-text-subdued);
+  color: var(--sd-gray-60);
   font-weight: 400;
 }
 
@@ -443,7 +447,10 @@
   margin: 0;
   padding-left: 12px;
   border-left: 3px solid var(--sd-gray-40);
-  color: var(--sd-text-default);
+  color: var(--sd-gray-90);
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: 400;
 }
 
 .gridSub {
