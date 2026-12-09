@@ -1,0 +1,247 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sd-background-default);
+  color: var(--sd-text-default);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  padding: 0 48px;
+  background: var(--sd-white);
+  border-bottom: 1px solid var(--sd-modal-border);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-right: 28px;
+  color: var(--sd-text-default);
+}
+
+.logoText {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--sd-modal-border);
+  font-size: var(--sd-text-headingsmall-size);
+  line-height: var(--sd-text-headingsmall-line);
+  font-weight: var(--sd-text-headingsmall-weight);
+}
+
+/* Account menu */
+.account {
+  position: relative;
+}
+
+.accountButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  color: var(--sd-text-subdued);
+  cursor: pointer;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sd-yellow-30);
+  color: var(--sd-white);
+  font-weight: 600;
+}
+
+.menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% - 4px);
+  right: 0;
+  width: 280px;
+  padding: 4px 8px;
+  background: var(--sd-white);
+  border-radius: var(--sd-radius-md);
+  box-shadow: var(--sd-elevation-04);
+}
+
+.menuInfo {
+  display: grid;
+  gap: 2px;
+  padding: 12px 8px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+
+.menuInfo b {
+  font-weight: 600;
+}
+
+.menuInfo span {
+  color: var(--sd-text-subdued);
+}
+
+.menuItem {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  background: none;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  font: inherit;
+  text-align: left;
+  color: var(--sd-text-default);
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background: var(--sd-gray-5);
+}
+
+/* Body */
+.body {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 65px;
+  flex: 0 0 316px;
+  width: 316px;
+  height: calc(100vh - 65px);
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--sd-surface-dark-blue);
+  color: var(--sd-white);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  background: none;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.item:focus-visible,
+.subItem:focus-visible,
+.menuItem:focus-visible,
+.accountButton:focus-visible {
+  outline: 2px solid var(--sd-interactive-focused);
+  outline-offset: -2px;
+}
+
+.sidebar .item:focus-visible,
+.sidebar .subItem:focus-visible {
+  outline-color: var(--sd-white);
+}
+
+.label {
+  flex: 1;
+}
+
+.active .label {
+  font-weight: 600;
+}
+
+.sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subItem {
+  display: block;
+  padding: 12px 12px 12px 48px;
+  border-radius: var(--sd-radius-sm);
+  color: inherit;
+}
+
+.subItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sep {
+  height: 1px;
+  margin: 12px 0;
+  border: 0;
+  background: var(--sd-blue-20);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 64px 60px;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    position: static;
+    flex: none;
+    width: auto;
+    height: auto;
+  }
+
+  .main {
+    padding: 32px 16px;
+  }
+}

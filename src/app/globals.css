@@ -56,31 +56,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3,
-p,
-ul {
+/*
+ * Reset dasar untuk halaman buatan sendiri. Bagian dalam ".spmp" (halaman Seragam
+ * dari platform-spmp) dikecualikan supaya memakai gayanya sendiri; :where menjaga
+ * spesifisitas tetap rendah.
+ */
+:where(h1, h2, h3, p, ul):where(:not(.spmp *)) {
   margin: 0;
   padding: 0;
 }
 
-ul {
+:where(ul):where(:not(.spmp *)) {
   list-style: none;
 }
 
-a {
+:where(a):where(:not(.spmp *)) {
   color: inherit;
   text-decoration: none;
 }
 
-button {
+:where(button):where(:not(.spmp *)) {
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
 
-img {
+:where(img):where(:not(.spmp *)) {
   display: block;
 }
 

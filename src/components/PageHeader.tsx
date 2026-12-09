@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Asset } from "./Asset";
 import styles from "./PageHeader.module.css";
 
@@ -6,9 +7,9 @@ export function PageHeader() {
     <section className={styles.header}>
       <div className={styles.inner}>
         <nav aria-label="Breadcrumb" className={styles.breadcrumbs}>
-          <a href="#" className={styles.crumb}>
+          <Link href="/ringkasan" className={styles.crumb}>
             Ringkasan
-          </a>
+          </Link>
           <Asset
             src="/assets/header/chevron-right.svg"
             width={24}

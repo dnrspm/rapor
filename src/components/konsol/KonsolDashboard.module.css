@@ -1,0 +1,199 @@
+.title {
+  margin: 0 0 24px;
+  font-size: var(--sd-text-headinglarge-size);
+  line-height: var(--sd-text-headinglarge-line);
+  font-weight: var(--sd-text-headinglarge-weight);
+}
+
+.card {
+  position: relative;
+  margin: 0 0 24px;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--sd-white);
+  border-radius: var(--sd-radius-md);
+  box-shadow: var(--sd-elevation-01);
+}
+
+/* Banner status rilis */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border: 1px solid var(--sd-modal-border);
+  border-radius: var(--sd-radius-sm);
+  background: linear-gradient(
+    346deg,
+    rgba(98, 203, 139, 0.5) -124.54%,
+    rgba(242, 248, 254, 0) 85.81%
+  );
+}
+
+.bannerCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-badge-success);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-weight: 600;
+}
+
+.bannerText {
+  margin: 0;
+  font-size: var(--sd-text-headingsmall-size);
+  line-height: var(--sd-text-headingsmall-line);
+  font-weight: var(--sd-text-headingsmall-weight);
+}
+
+/* Info pengerjaan + aksi */
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 175px auto;
+  align-items: center;
+  gap: 8px 0;
+  margin: 0;
+}
+
+.meta dt {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.primary,
+.secondary,
+.start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--sd-action-neutral-default);
+  border-radius: var(--sd-radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary,
+.start {
+  background: var(--sd-action-neutral-default);
+  color: var(--sd-white);
+}
+
+.primary:hover,
+.start:hover {
+  background: var(--sd-action-neutral-hovered);
+}
+
+.secondary {
+  background: var(--sd-white);
+  color: var(--sd-text-default);
+  border-color: var(--sd-border-default);
+}
+
+.secondary:hover {
+  background: var(--sd-gray-5);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.start:focus-visible,
+.editButton:focus-visible {
+  outline: 2px solid var(--sd-interactive-focused);
+  outline-offset: 2px;
+}
+
+.edit {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sd-modal-border);
+}
+
+.editButton {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Kartu "Buat Rapor Pendidikan Baru" */
+.create {
+  min-height: 224px;
+  padding: 32px 24px;
+}
+
+.createCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.createCopy p {
+  margin: 8px 0 24px;
+}
+
+.createTitle {
+  margin: 0;
+  font-size: var(--sd-text-headingmedium-size);
+  line-height: var(--sd-text-headingmedium-line);
+  font-weight: var(--sd-text-headingmedium-weight);
+}
+
+.start {
+  width: 200px;
+}
+
+.illustration {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 200px;
+  max-height: calc(100% - 24px);
+  width: auto;
+}
+
+@media (max-width: 900px) {
+  .illustration {
+    display: none;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

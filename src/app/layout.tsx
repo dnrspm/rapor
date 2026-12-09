@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import "@/styles/seragam.css";
 import "./globals.css";
+import "@/styles/spmp-sd-ui.css";
+import "@/styles/spmp-rapor.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={inter.variable}>
+    <html lang="id" className={inter.variable} data-sd-platform="desktop">
       <body>{children}</body>
     </html>
   );
