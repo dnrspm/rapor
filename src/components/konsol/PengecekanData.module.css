@@ -58,12 +58,6 @@
   color: var(--sd-green-60);
 }
 
-/* Ringkasan satu baris, diberi jarak 12px dari deskripsi agar tidak
-   terbaca sebagai lanjutan kalimatnya. */
-.summary {
-  margin: 12px 0 0;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

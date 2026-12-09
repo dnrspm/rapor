@@ -8,7 +8,6 @@ import {
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
 import {
-  approvedCount,
   decisionCount,
   formatClock,
   formatTime,
@@ -87,7 +86,6 @@ export function PengecekanData() {
   }, [toast]);
 
   const total = state.producers.length;
-  const approved = approvedCount(state);
   const decisions = decisionCount(state);
   const checking = isChecking(state);
   const view = previewView(state);
@@ -197,18 +195,6 @@ export function PengecekanData() {
             <p className={ui.panelText}>
               Tarik data terbaru semua produsen. Sistem akan mengecek error
               teknis dan kecocokan metadata.
-            </p>
-            <p className={styles.summary}>
-              <b>
-                {approved}/{total}
-              </b>{" "}
-              produsen disetujui
-              {needAction > 0 ? (
-                <span className={styles.attention}>
-                  {" "}
-                  · {needAction} perlu tindakan
-                </span>
-              ) : null}
             </p>
           </div>
           <div className={styles.panelAction}>
