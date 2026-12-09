@@ -106,10 +106,12 @@
   font-weight: var(--sd-text-headingmedium-weight);
 }
 
+/* Pasangan label–nilai: label di atas nilai (pola DescriptionList Seragam),
+   jarak antarpasangan selalu sama berapa pun panjang nilainya. */
 .times {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin: 0;
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
@@ -120,15 +122,11 @@
 }
 
 .times dd {
-  margin: 0;
+  margin: 2px 0 0;
   font-weight: 600;
-  text-align: right;
 }
 
 .wrap {
-  grid-column: 1 / -1;
-  margin-top: -2px;
-  text-align: left;
   overflow-wrap: anywhere;
 }
 

@@ -239,16 +239,24 @@ export function PengecekanData() {
                     </div>
                   </div>
                   <dl className={styles.times}>
-                    <dt>Terakhir dialirkan</dt>
-                    <dd>{formatTime(p.dialirkanAt)}</dd>
-                    <dt>Terakhir dicek sistem</dt>
-                    <dd>{formatTime(p.dicekAt)}</dd>
+                    <div>
+                      <dt>Terakhir dialirkan</dt>
+                      <dd>{formatTime(p.dialirkanAt)}</dd>
+                    </div>
+                    <div>
+                      <dt>Terakhir dicek sistem</dt>
+                      <dd>{formatTime(p.dicekAt)}</dd>
+                    </div>
                     {decided ? (
                       <>
-                        <dt>{decisionLabel} oleh</dt>
-                        <dd className={styles.wrap}>{p.decidedBy}</dd>
-                        <dt>{decisionLabel} pada</dt>
-                        <dd>{formatTime(p.decidedAt)}</dd>
+                        <div>
+                          <dt>{decisionLabel} oleh</dt>
+                          <dd className={styles.wrap}>{p.decidedBy}</dd>
+                        </div>
+                        <div>
+                          <dt>{decisionLabel} pada</dt>
+                          <dd>{formatTime(p.decidedAt)}</dd>
+                        </div>
                       </>
                     ) : null}
                   </dl>
