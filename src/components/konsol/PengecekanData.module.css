@@ -400,3 +400,48 @@
   color: var(--sd-text-disabled, var(--sd-gray-50));
   cursor: not-allowed;
 }
+
+/* Tata letak ringkas: tiap kartu memakai subgrid agar baris judul, rincian,
+   pesan, tautan, dan footer sejajar antar-kartu dalam satu baris. */
+.cardSub {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: 24px;
+}
+
+.cardSub > * {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.rBody {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.rLinks {
+  grid-row: 2;
+  align-self: end;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+.cardSub > .rFoot {
+  grid-row: 3;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.plainMsg {
+  padding: 0;
+  color: var(--sd-text-default);
+}
+
+.gridSub {
+  row-gap: 0;
+}
