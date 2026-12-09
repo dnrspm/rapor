@@ -355,6 +355,7 @@ export function PengecekanData() {
                         <StatusBadge status={p.status} />
                       </div>
                     </div>
+                    <p className={styles.statusMsg}>{message(p)}</p>
                     <dl className={styles.times}>
                       {p.dialirkanAt && p.dialirkanAt !== commonAt ? (
                         <div>
@@ -380,12 +381,6 @@ export function PengecekanData() {
                         </div>
                       ) : null}
                     </dl>
-                    <p className={styles.plainMsg}>
-                      <span className={ui.srOnly}>
-                        {statusLabel[p.status]}:{" "}
-                      </span>
-                      {message(p)}
-                    </p>
                   </div>
                   <div className={`${styles.rLinks} ${styles.links}`}>
                     {noLookData ? (

@@ -437,8 +437,12 @@
   padding: 16px 20px;
 }
 
-.plainMsg {
-  padding: 0;
+/* Pesan status: kalimat untuk pengguna, dibedakan dari rincian lewat ukuran
+   teks dan garis di kiri, tanpa warna. */
+.statusMsg {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--sd-gray-40);
   color: var(--sd-text-default);
 }
 
