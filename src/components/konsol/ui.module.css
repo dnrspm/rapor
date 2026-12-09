@@ -35,18 +35,40 @@
   color: var(--sd-gray-50);
 }
 
-/* Ultimate: aksi umum, biru */
-.primary {
+/* Ultimate: aksi utama halaman, biru. Hanya satu per halaman. */
+.ultimate {
   background: var(--sd-blue-70);
   color: var(--sd-white);
 }
 
-.primary:hover:not(:disabled):not([aria-disabled="true"]) {
+.ultimate:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--sd-blue-80);
 }
 
-.primary:active:not(:disabled):not([aria-disabled="true"]) {
+.ultimate:active:not(:disabled):not([aria-disabled="true"]) {
   background: var(--sd-blue-90);
+}
+
+/* Primary: hitam, mendampingi Ultimate (aksi pada kartu dan konfirmasi dialog) */
+.primary {
+  background: var(--sd-gray-90);
+  color: var(--sd-white);
+}
+
+.primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-gray-100);
+}
+
+.primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--sd-black);
+}
+
+/* Ukuran sm: tinggi 28, padding 4x8, teks bodysmall semibold */
+.sm {
+  height: 28px;
+  padding: 4px 8px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
 }
 
 /* Secondary: outline */

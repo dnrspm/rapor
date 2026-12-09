@@ -1,20 +1,62 @@
-.panel {
-  background: var(--sd-white);
-  border: 1px dashed var(--sd-border-subdued);
-  border-radius: var(--sd-radius-md);
+/* Bilah prototipe: menempel di paling atas, di atas navbar. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--sd-yellow-0);
+  border-bottom: 1px solid var(--sd-yellow-10);
 }
 
-.summary {
-  padding: 16px 24px;
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(var(--proto-bar) - 1px);
+  padding: 0 48px;
+  overflow-x: auto;
+}
+
+.tag {
+  padding: 2px 8px;
+  background: var(--sd-badge-warning);
+  border-radius: var(--sd-radius-pill);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
   font-weight: 600;
-  cursor: pointer;
+  white-space: nowrap;
 }
 
-.body {
+.label {
+  margin-right: 4px;
+  color: var(--sd-text-subdued);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  white-space: nowrap;
+}
+
+.more {
+  margin-left: auto;
+}
+
+.flip {
+  transform: rotate(180deg);
+}
+
+/* Pengaturan lanjutan melayang di bawah bilah agar tinggi bilah tetap. */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 0 24px 24px;
+  max-height: calc(100vh - var(--proto-bar));
+  padding: 16px 48px 24px;
+  overflow-y: auto;
+  background: var(--sd-white);
+  border-bottom: 1px solid var(--sd-modal-border);
+  box-shadow: var(--sd-elevation-06);
 }
 
 .note {
@@ -22,14 +64,9 @@
   color: var(--sd-text-subdued);
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .table {
   width: 100%;
+  max-width: 560px;
   border-collapse: collapse;
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
@@ -37,7 +74,7 @@
 
 .table th,
 .table td {
-  padding: 8px 12px 8px 0;
+  padding: 6px 12px 6px 0;
   text-align: left;
   border-bottom: 1px solid var(--sd-modal-footer-border);
 }
@@ -52,10 +89,10 @@
 }
 
 .select {
-  height: 36px;
+  height: 32px;
   padding: 0 8px;
   background: var(--sd-white);
-  border: 1px solid var(--sd-border-default);
+  border: 1px solid var(--sd-gray-50);
   border-radius: var(--sd-radius-sm);
   font: inherit;
 }
@@ -63,6 +100,7 @@
 .toggles {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 

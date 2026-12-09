@@ -1,4 +1,6 @@
 .root {
+  /* Tinggi bilah prototipe di atas navbar. */
+  --proto-bar: 44px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -12,7 +14,7 @@
 /* Navbar */
 .navbar {
   position: sticky;
-  top: 0;
+  top: var(--proto-bar);
   z-index: 50;
   display: flex;
   align-items: center;
@@ -137,10 +139,10 @@
 
 .sidebar {
   position: sticky;
-  top: 65px;
+  top: calc(65px + var(--proto-bar));
   flex: 0 0 316px;
   width: 316px;
-  height: calc(100vh - 65px);
+  height: calc(100vh - 65px - var(--proto-bar));
   padding: 12px;
   overflow-y: auto;
   background: var(--sd-surface-dark-blue);

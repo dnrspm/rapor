@@ -13,6 +13,7 @@ import {
   FolderPlusIcon,
   TvIcon,
 } from "@heroicons/react/24/outline";
+import { PrototypeBar } from "./SimulationPanel";
 import { useKonsolSimulation } from "./useKonsol";
 import styles from "./KonsolShell.module.css";
 
@@ -196,9 +197,14 @@ export function KonsolShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.root}>
+      <PrototypeBar />
       <header className={styles.navbar}>
         <div className={styles.left}>
-          <Link href="/konsol" className={styles.logo} aria-label="Rapor Pendidikan">
+          <Link
+            href="/konsol"
+            className={styles.logo}
+            aria-label="Rapor Pendidikan"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/spmp/logo-tut-wuri.png"

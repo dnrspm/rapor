@@ -175,13 +175,13 @@ export function BerandaCard() {
             </Link>
           ) : null}
           {view === "berhasil" ? (
-            <Link href="/ringkasan" className={`${ui.btn} ${ui.primary}`}>
+            <Link href="/ringkasan" className={`${ui.btn} ${ui.ultimate}`}>
               Lihat Preview
             </Link>
           ) : (
             <button
               type="button"
-              className={`${ui.btn} ${ui.primary}`}
+              className={`${ui.btn} ${ui.ultimate}`}
               disabled={view === "belum-bisa" || view === "sedang"}
               onClick={onAlirkan}
             >

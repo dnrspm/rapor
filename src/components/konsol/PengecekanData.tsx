@@ -20,7 +20,6 @@ import {
 } from "@/lib/konsol/pengecekan";
 import { Dialog } from "./Dialog";
 import { KonsolPageHeader } from "./PageHeader";
-import { SimulationPanel } from "./SimulationPanel";
 import { StatusBadge } from "./StatusBadge";
 import { useKonsol } from "./useKonsol";
 import ui from "./ui.module.css";
@@ -204,7 +203,7 @@ export function PengecekanData() {
           <div className={styles.panelAction}>
             <button
               type="button"
-              className={`${ui.btn} ${ui.primary}`}
+              className={`${ui.btn} ${ui.ultimate}`}
               disabled={state.confirmed || checking}
               aria-describedby={alirkanHint ? "alirkan-hint" : undefined}
               onClick={() =>
@@ -380,8 +379,6 @@ export function PengecekanData() {
             Buka Beranda
           </Link>
         </section>
-
-        <SimulationPanel />
       </div>
 
       {toast ? (
