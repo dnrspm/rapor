@@ -2,21 +2,22 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 40px 60px 64px;
+  padding: 24px 60px 64px;
 }
 
-/* Select Seragam: label body di atas (gap 4), tinggi body-line + 24,
+/* Select Seragam: label di kiri kolom (ringkas), tinggi body-line + 24,
    padding 12x16, border gray-50, ikon panah sendiri, fokus biru + cincin 2px. */
 .year {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 12px;
 }
 
 .yearLabel {
   font-size: var(--sd-text-body-size);
   line-height: var(--sd-text-body-line);
   color: var(--sd-gray-90);
+  white-space: nowrap;
 }
 
 .selectWrap {
