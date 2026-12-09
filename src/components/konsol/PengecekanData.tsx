@@ -282,6 +282,10 @@ export function PengecekanData() {
               p.status === "ditolak" ? "Ditolak" : "Disetujui";
             const noLookData = p.status === "belum" || p.status === "diperiksa";
             const attention = needsAction(p.status);
+            const hasDetails =
+              Boolean(p.dicekAt) ||
+              decided ||
+              Boolean(p.dialirkanAt && p.dialirkanAt !== commonAt);
             const actionsNode = (
               <div className={styles.actions}>
                 {p.status === "gagal" ? (
@@ -348,7 +352,7 @@ export function PengecekanData() {
             if (ringkas) {
               return (
                 <li key={p.id} className={`${styles.card} ${styles.cardSub}`}>
-                  <div className={styles.rBody}>
+                  <div className={styles.rHead}>
                     <div className={styles.cardHead}>
                       <h3 className={styles.name}>{p.name}</h3>
                       <div className={styles.badgeRow}>
@@ -356,42 +360,52 @@ export function PengecekanData() {
                       </div>
                     </div>
                     <p className={styles.statusMsg}>{message(p)}</p>
-                    <dl className={styles.times}>
-                      {p.dialirkanAt && p.dialirkanAt !== commonAt ? (
-                        <div>
-                          <dt>Dialirkan</dt>
-                          <dd>{formatTime(p.dialirkanAt)}</dd>
-                        </div>
-                      ) : null}
-                      {p.dicekAt ? (
-                        <div>
-                          <dt>Dicek sistem</dt>
-                          <dd>{formatTime(p.dicekAt)}</dd>
-                        </div>
-                      ) : null}
-                      {decided ? (
-                        <>
-                          <div>
-                            <dt>{decisionLabel} oleh</dt>
-                            <dd className={styles.wrap}>{p.decidedBy}</dd>
-                          </div>
-                          <div>
-                            <dt>{decisionLabel} pada</dt>
-                            <dd>{formatTime(p.decidedAt)}</dd>
-                          </div>
-                        </>
-                      ) : null}
-                    </dl>
                   </div>
-                  <div className={styles.rLinks}>
+                  <div className={styles.rDetail}>
+                    {hasDetails ? (
+                      <>
+                        <hr className={styles.sep} />
+                        <dl className={styles.times}>
+                          {p.dialirkanAt && p.dialirkanAt !== commonAt ? (
+                            <div>
+                              <dt>Dialirkan</dt>
+                              <dd>{formatTime(p.dialirkanAt)}</dd>
+                            </div>
+                          ) : null}
+                          {p.dicekAt ? (
+                            <div>
+                              <dt>Dicek sistem</dt>
+                              <dd>{formatTime(p.dicekAt)}</dd>
+                            </div>
+                          ) : null}
+                          {decided ? (
+                            <>
+                              <div>
+                                <dt>{decisionLabel} oleh</dt>
+                                <dd className={styles.wrap}>{p.decidedBy}</dd>
+                              </div>
+                              <div>
+                                <dt>{decisionLabel} pada</dt>
+                                <dd>{formatTime(p.decidedAt)}</dd>
+                              </div>
+                            </>
+                          ) : null}
+                        </dl>
+                      </>
+                    ) : null}
                     {p.history.length > 0 ? (
-                      <button
-                        type="button"
-                        className={styles.link}
-                        onClick={() => setDialog({ kind: "riwayat", id: p.id })}
-                      >
-                        Tampilkan riwayat
-                      </button>
+                      <>
+                        <hr className={styles.sep} />
+                        <button
+                          type="button"
+                          className={styles.link}
+                          onClick={() =>
+                            setDialog({ kind: "riwayat", id: p.id })
+                          }
+                        >
+                          Tampilkan riwayat
+                        </button>
+                      </>
                     ) : null}
                   </div>
                   <div className={`${styles.rFoot} ${styles.footer}`}>

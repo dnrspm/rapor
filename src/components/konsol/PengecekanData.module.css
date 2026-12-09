@@ -420,29 +420,39 @@
   margin-right: 20px;
 }
 
-.rBody {
+/* Kelompok 1: identitas dan status */
+.rHead {
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin-top: 20px;
 }
 
-.rLinks {
+/* Kelompok 2: data berpasangan dan tautan riwayat */
+.rDetail {
   grid-row: 2;
-  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
   margin-top: 16px;
-  margin-bottom: 20px;
-}
-
-.rLinks:empty {
-  margin: 0;
+  margin-bottom: 16px;
 }
 
 .cardSub > .rFoot {
   grid-row: 3;
   margin: 0;
-  padding: 16px 20px;
+  padding: 16px 20px 20px;
+}
+
+/* Separator Seragam: garis 1px modal-footer-border */
+.sep {
+  align-self: stretch;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--sd-modal-footer-border);
 }
 
 /* Pesan status: teks Body biasa di bawah badge. Pembedanya dari rincian adalah
@@ -457,4 +467,8 @@
 
 .gridSub {
   row-gap: 0;
+}
+
+.rDetail > .times {
+  align-self: stretch;
 }
