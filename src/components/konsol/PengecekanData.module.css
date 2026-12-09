@@ -203,25 +203,54 @@
 .history {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 320px;
+  max-height: 360px;
   margin: 0;
   padding: 0;
   list-style: none;
   overflow-y: auto;
 }
 
+.history li {
+  padding: 16px 0;
+  border-top: 1px solid var(--sd-modal-footer-border);
+}
+
+.history li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.history li:last-child {
+  padding-bottom: 0;
+}
+
 .history p {
-  margin: 4px 0 0;
+  margin: 0;
 }
 
 .historyHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 16px;
+  margin-bottom: 8px;
   font-size: var(--sd-text-bodysmall-size);
-  color: var(--sd-text-default);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
+}
+
+.historyBy {
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+  overflow-wrap: anywhere;
+}
+
+.historyNote {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
 }
 
 @media (max-width: 1280px) {

@@ -771,10 +771,10 @@ export function PengecekanData() {
                   )}
                   <span>{formatTime(entry.at)}</span>
                 </div>
-                <p>
-                  {entry.by}
-                  {entry.note ? ` · ${entry.note}` : ""}
-                </p>
+                <p className={styles.historyBy}>{entry.by}</p>
+                {entry.note ? (
+                  <p className={styles.historyNote}>{entry.note}</p>
+                ) : null}
               </li>
             ))}
         </ol>
