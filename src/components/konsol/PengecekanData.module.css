@@ -373,3 +373,30 @@
   text-align: center;
   color: var(--sd-text-subdued);
 }
+
+/* Tautan sekunder di badan kartu (tata letak ringkas) */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: auto;
+}
+
+.linkA,
+.linkOff {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--sd-text-bodysmall-size);
+  font-weight: 600;
+}
+
+.linkA {
+  color: var(--sd-interactive-default);
+  text-decoration: underline;
+}
+
+.linkOff {
+  color: var(--sd-text-disabled, var(--sd-gray-50));
+  cursor: not-allowed;
+}

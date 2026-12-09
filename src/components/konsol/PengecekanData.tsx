@@ -342,7 +342,48 @@ export function PengecekanData() {
                     <span className={ui.srOnly}>{statusLabel[p.status]}: </span>
                     {message(p)}
                   </p>
-                  {p.history.length > 0 ? (
+                  {ringkas ? (
+                    <div className={styles.links}>
+                      {noLookData ? (
+                        <span
+                          className={styles.linkOff}
+                          title={
+                            p.status === "belum"
+                              ? "Alirkan data dulu untuk menampilkan data."
+                              : "Data bisa ditampilkan setelah pengecekan selesai."
+                          }
+                        >
+                          Tampilkan Data
+                        </span>
+                      ) : (
+                        <a
+                          className={styles.linkA}
+                          href={lookerHref(p)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Tampilkan Data
+                          <ArrowTopRightOnSquareIcon
+                            width={14}
+                            height={14}
+                            aria-hidden="true"
+                          />
+                          <span className={ui.srOnly}> (tab baru)</span>
+                        </a>
+                      )}
+                      {p.history.length > 0 ? (
+                        <button
+                          type="button"
+                          className={styles.link}
+                          onClick={() =>
+                            setDialog({ kind: "riwayat", id: p.id })
+                          }
+                        >
+                          Tampilkan riwayat
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : p.history.length > 0 ? (
                     <button
                       type="button"
                       className={styles.link}
@@ -353,97 +394,102 @@ export function PengecekanData() {
                   ) : null}
                 </div>
 
-                <div className={styles.footer}>
-                  {noLookData ? (
-                    <button
-                      type="button"
-                      className={`${ui.btn} ${ui.secondary}`}
-                      disabled
-                      title={
-                        p.status === "belum"
-                          ? "Alirkan data dulu untuk menampilkan data."
-                          : "Data bisa ditampilkan setelah pengecekan selesai."
-                      }
-                    >
-                      Tampilkan Data
-                    </button>
-                  ) : (
-                    <a
-                      className={`${ui.btn} ${ui.secondary}`}
-                      href={lookerHref(p)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Tampilkan Data
-                      <span className={ui.srOnly}> (tab baru)</span>
-                    </a>
-                  )}
-                  <div className={styles.actions}>
-                    {p.status === "gagal" ? (
+                {!ringkas ||
+                p.status === "gagal" ||
+                p.status === "error" ||
+                p.status === "menunggu" ? (
+                  <div className={styles.footer}>
+                    {ringkas ? null : noLookData ? (
                       <button
                         type="button"
-                        className={`${ui.btn} ${ui.primary}`}
-                        disabled={state.confirmed}
-                        onClick={() =>
-                          guarded(() => {
-                            dispatch({
-                              type: "periksaUlang",
-                              id: p.id,
-                              at: now(),
-                            });
-                            setToast(`${p.name} sedang diperiksa ulang.`);
-                          })
+                        className={`${ui.btn} ${ui.secondary}`}
+                        disabled
+                        title={
+                          p.status === "belum"
+                            ? "Alirkan data dulu untuk menampilkan data."
+                            : "Data bisa ditampilkan setelah pengecekan selesai."
                         }
                       >
-                        Periksa Ulang
+                        Tampilkan Data
                       </button>
-                    ) : null}
-                    {p.status === "error" ? (
+                    ) : (
                       <a
-                        className={`${ui.btn} ${ui.primary}`}
+                        className={`${ui.btn} ${ui.secondary}`}
                         href={lookerHref(p)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Cek Detail Error
-                        <ArrowTopRightOnSquareIcon
-                          width={16}
-                          height={16}
-                          aria-hidden="true"
-                        />
+                        Tampilkan Data
                         <span className={ui.srOnly}> (tab baru)</span>
                       </a>
-                    ) : null}
-                    {p.status === "menunggu" ? (
-                      <>
-                        <button
-                          type="button"
-                          className={`${ui.btn} ${ui.danger}`}
-                          disabled={state.confirmed}
-                          onClick={() =>
-                            guarded(() =>
-                              setDialog({ kind: "tolak", id: p.id }),
-                            )
-                          }
-                        >
-                          Tolak
-                        </button>
+                    )}
+                    <div className={styles.actions}>
+                      {p.status === "gagal" ? (
                         <button
                           type="button"
                           className={`${ui.btn} ${ui.primary}`}
                           disabled={state.confirmed}
                           onClick={() =>
-                            guarded(() =>
-                              setDialog({ kind: "setujui", id: p.id }),
-                            )
+                            guarded(() => {
+                              dispatch({
+                                type: "periksaUlang",
+                                id: p.id,
+                                at: now(),
+                              });
+                              setToast(`${p.name} sedang diperiksa ulang.`);
+                            })
                           }
                         >
-                          Setujui
+                          Periksa Ulang
                         </button>
-                      </>
-                    ) : null}
+                      ) : null}
+                      {p.status === "error" ? (
+                        <a
+                          className={`${ui.btn} ${ui.primary}`}
+                          href={lookerHref(p)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Cek Detail Error
+                          <ArrowTopRightOnSquareIcon
+                            width={16}
+                            height={16}
+                            aria-hidden="true"
+                          />
+                          <span className={ui.srOnly}> (tab baru)</span>
+                        </a>
+                      ) : null}
+                      {p.status === "menunggu" ? (
+                        <>
+                          <button
+                            type="button"
+                            className={`${ui.btn} ${ui.danger}`}
+                            disabled={state.confirmed}
+                            onClick={() =>
+                              guarded(() =>
+                                setDialog({ kind: "tolak", id: p.id }),
+                              )
+                            }
+                          >
+                            Tolak
+                          </button>
+                          <button
+                            type="button"
+                            className={`${ui.btn} ${ui.primary}`}
+                            disabled={state.confirmed}
+                            onClick={() =>
+                              guarded(() =>
+                                setDialog({ kind: "setujui", id: p.id }),
+                              )
+                            }
+                          >
+                            Setujui
+                          </button>
+                        </>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                ) : null}
               </li>
             );
           })}
