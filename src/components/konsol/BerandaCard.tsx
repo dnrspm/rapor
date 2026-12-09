@@ -250,6 +250,8 @@ export function BerandaCard() {
       <Dialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
+        size="sm"
+        dismissOnOverlay={false}
         title="Alirkan ke preview?"
         footer={
           <>
@@ -270,13 +272,17 @@ export function BerandaCard() {
           </>
         }
       >
-        <p>Data Rapor Pendidikan {state.year} akan dialirkan ke preview.</p>
+        <p>
+          Seluruh produsen sudah disetujui. Data Rapor Pendidikan {state.year}{" "}
+          akan dialirkan ke preview.
+        </p>
       </Dialog>
 
       <Dialog
         open={accessOpen}
         onClose={() => setAccessOpen(false)}
-        title="Anda Tidak Memiliki Akses"
+        size="sm"
+        title="Anda tidak memiliki akses"
         footer={
           <button
             type="button"

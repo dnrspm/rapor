@@ -166,32 +166,38 @@
   margin-left: auto;
 }
 
+/* Label dan kolom teks mengikuti TextArea Seragam: label body gray-90,
+   border gray-50, radius 4, padding 12x16, fokus biru dengan cincin 2px. */
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .fieldLabel {
-  font-size: var(--sd-text-bodysmall-size);
-  line-height: var(--sd-text-bodysmall-line);
-  font-weight: 600;
-  color: var(--sd-text-default);
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: 400;
+  color: var(--sd-gray-90);
 }
 
 .textarea {
   width: 100%;
-  padding: 12px;
-  border: 1px solid var(--sd-border-default);
-  border-radius: var(--sd-radius-sm);
+  min-height: calc(var(--sd-text-body-line) * 3 + 36px);
+  padding: 12px 16px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-50);
+  border-radius: 4px;
   font: inherit;
-  color: var(--sd-text-default);
+  color: var(--sd-gray-90);
   resize: vertical;
+  outline: none;
+  transition: box-shadow 0.15s;
 }
 
-.textarea:focus-visible {
-  outline: 2px solid var(--sd-interactive-focused);
-  outline-offset: 0;
+.textarea:focus {
+  border-color: var(--sd-blue-50);
+  box-shadow: 0 0 0 2px var(--sd-interactive-focused);
 }
 
 .history {

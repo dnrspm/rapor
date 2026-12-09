@@ -614,6 +614,7 @@ export function PengecekanData() {
       <Dialog
         open={dialog?.kind === "alirkan"}
         onClose={close}
+        size="sm"
         dismissOnOverlay={false}
         title="Alirkan ulang semua data?"
         footer={
@@ -644,6 +645,8 @@ export function PengecekanData() {
       <Dialog
         open={dialog?.kind === "setujui"}
         onClose={close}
+        size="sm"
+        dismissOnOverlay={false}
         title={`Setujui data ${target?.name ?? ""}?`}
         footer={
           <>
@@ -676,6 +679,7 @@ export function PengecekanData() {
       <Dialog
         open={dialog?.kind === "tolak"}
         onClose={close}
+        size="sm"
         dismissOnOverlay={false}
         title={`Tolak data ${target?.name ?? ""}?`}
         footer={
@@ -724,6 +728,7 @@ export function PengecekanData() {
       <Dialog
         open={dialog?.kind === "alasan"}
         onClose={close}
+        size="sm"
         title={`Alasan penolakan ${target?.name ?? ""}`}
         footer={
           <button
@@ -778,7 +783,8 @@ export function PengecekanData() {
       <Dialog
         open={dialog?.kind === "akses"}
         onClose={close}
-        title="Anda Tidak Memiliki Akses"
+        size="sm"
+        title="Anda tidak memiliki akses"
         footer={
           <button
             type="button"

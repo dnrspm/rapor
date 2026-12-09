@@ -12,6 +12,7 @@ export function Dialog({
   children,
   footer,
   dismissOnOverlay = true,
+  size = "md",
 }: {
   open: boolean;
   onClose: () => void;
@@ -20,6 +21,8 @@ export function Dialog({
   footer: ReactNode;
   /** Matikan untuk aksi kritis agar tidak salah tutup (panduan Modal Seragam). */
   dismissOnOverlay?: boolean;
+  /** Lebar Modal Seragam: sm 432, md 660 (bawaan), lg 888. */
+  size?: "sm" | "md" | "lg";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -31,10 +34,21 @@ export function Dialog({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // Kunci gulir halaman selama Modal terbuka (panduan Modal Seragam).
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   return (
     <dialog
       ref={ref}
-      className={styles.dialog}
+      className={`${styles.dialog} ${styles[size]}`}
+      aria-modal="true"
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={(event) => {

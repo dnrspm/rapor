@@ -1,9 +1,12 @@
+/* Modal Seragam: lebar sm 432 / md 660 / lg 888, header berlatar subdued,
+   isi 16/24, footer dengan garis atas. */
 .dialog {
-  width: min(480px, calc(100% - 32px));
+  width: min(660px, calc(100% - 32px));
+  max-height: calc(100vh - 64px);
   margin: auto;
   padding: 0;
   overflow: hidden;
-  color: var(--sd-text-default);
+  color: var(--sd-gray-90);
   background: var(--sd-white);
   border: 0;
   border-radius: var(--sd-radius-md);
@@ -13,27 +16,48 @@
   line-height: var(--sd-text-body-line);
 }
 
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm {
+  width: min(432px, calc(100% - 32px));
+}
+
+.md {
+  width: min(660px, calc(100% - 32px));
+}
+
+.lg {
+  width: min(888px, calc(100% - 32px));
+}
+
 .dialog::backdrop {
-  background: rgba(16, 24, 40, 0.56);
+  background: rgba(0, 0, 0, 0.7);
 }
 
 .header {
-  padding: 20px 24px 0;
+  padding: 16px 20px;
+  background: var(--sd-surface-subdued);
+  border-bottom: 1px solid var(--sd-modal-border);
 }
 
 .title {
   margin: 0;
-  font-size: var(--sd-text-headingmedium-size);
-  line-height: var(--sd-text-headingmedium-line);
-  font-weight: var(--sd-text-headingmedium-weight);
+  font-size: var(--sd-text-headingsmall-size);
+  line-height: var(--sd-text-headingsmall-line);
+  font-weight: var(--sd-text-headingsmall-weight);
+  color: var(--sd-gray-90);
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 8px 24px 24px;
-  color: var(--sd-text-subdued);
+  gap: 16px;
+  padding: 24px 20px 32px;
+  overflow-y: auto;
+  color: var(--sd-gray-90);
 }
 
 .body p {
@@ -43,7 +67,7 @@
 .footer {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding: 16px 24px;
+  gap: 8px;
+  padding: 20px 24px;
   border-top: 1px solid var(--sd-modal-footer-border);
 }
