@@ -348,19 +348,7 @@ export function PengecekanData() {
                 <li key={p.id} className={`${styles.card} ${styles.cardSub}`}>
                   <div className={styles.rHead}>
                     <div className={styles.cardHead}>
-                      <div className={styles.headRow}>
-                        <h3 className={styles.name}>{p.name}</h3>
-                        <button
-                          type="button"
-                          className={`${ui.btn} ${ui.sm} ${ui.quiet} ${styles.headAction}`}
-                          disabled={p.history.length === 0}
-                          onClick={() =>
-                            setDialog({ kind: "riwayat", id: p.id })
-                          }
-                        >
-                          Tampilkan riwayat
-                        </button>
-                      </div>
+                      <h3 className={styles.name}>{p.name}</h3>
                       <div className={styles.badgeRow}>
                         <StatusBadge status={p.status} />
                       </div>
@@ -382,6 +370,40 @@ export function PengecekanData() {
                           Selengkapnya
                         </button>
                       ) : null}
+                    </div>
+                    <div className={styles.btnRow}>
+                      {noLookData ? (
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
+                          disabled
+                          title={
+                            p.status === "belum"
+                              ? "Alirkan data dulu untuk menampilkan data."
+                              : "Data bisa ditampilkan setelah pengecekan selesai."
+                          }
+                        >
+                          Tampilkan Data
+                        </button>
+                      ) : (
+                        <a
+                          className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
+                          href={lookerHref(p)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Tampilkan Data
+                          <span className={ui.srOnly}> (tab baru)</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
+                        disabled={p.history.length === 0}
+                        onClick={() => setDialog({ kind: "riwayat", id: p.id })}
+                      >
+                        Tampilkan riwayat
+                      </button>
                     </div>
                   </div>
                   <div className={styles.rDetail}>
@@ -407,33 +429,11 @@ export function PengecekanData() {
                       </div>
                     </dl>
                   </div>
-                  <div className={`${styles.rFoot} ${styles.footer}`}>
-                    {noLookData ? (
-                      <button
-                        type="button"
-                        className={`${ui.btn} ${ui.secondary}`}
-                        disabled
-                        title={
-                          p.status === "belum"
-                            ? "Alirkan data dulu untuk menampilkan data."
-                            : "Data bisa ditampilkan setelah pengecekan selesai."
-                        }
-                      >
-                        Tampilkan Data
-                      </button>
-                    ) : (
-                      <a
-                        className={`${ui.btn} ${ui.secondary}`}
-                        href={lookerHref(p)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Tampilkan Data
-                        <span className={ui.srOnly}> (tab baru)</span>
-                      </a>
-                    )}
-                    {attention ? actionsNode : null}
-                  </div>
+                  {attention ? (
+                    <div className={`${styles.rFoot} ${styles.footer}`}>
+                      {actionsNode}
+                    </div>
+                  ) : null}
                 </li>
               );
             }

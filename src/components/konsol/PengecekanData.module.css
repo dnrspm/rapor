@@ -514,3 +514,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Tombol sekunder kecil di bawah pesan status */
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
