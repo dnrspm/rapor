@@ -407,24 +407,26 @@
 
 /* Tata letak ringkas: tiap kartu memakai subgrid agar baris judul, rincian,
    pesan, tautan, dan footer sejajar antar-kartu dalam satu baris. */
-/* Tata letak ringkas: kolom biasa. Jarak di atas dan di bawah setiap
-   pemisah selalu 16px; ruang sisa hanya jatuh di atas footer. */
+/* Tata letak ringkas: setiap kartu punya slot yang sama (judul+pesan, data,
+   footer), sejajar antar-kartu lewat subgrid. Nilai kosong ditulis "-". */
 .cardSub {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: 24px;
 }
 
-/* Kelompok 1: identitas dan status */
 .rHead {
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin: 20px 20px 0;
 }
 
-/* Kelompok 2 dan 3: data berpasangan dan tautan riwayat */
 .rDetail {
-  flex: 1;
+  grid-row: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -432,8 +434,12 @@
   margin: 16px 20px;
 }
 
+.rDetail > .times {
+  align-self: stretch;
+}
 
 .cardSub > .rFoot {
+  grid-row: 3;
   padding: 16px 20px 20px;
 }
 
@@ -450,6 +456,13 @@
    berat huruf (regular vs semibold) dan posisinya, bukan hiasan tambahan. */
 .statusMsg {
   margin: 0;
+  /* Dua baris selalu dicadangkan agar garis di bawahnya sejajar antar-kartu. */
+  min-height: calc(var(--sd-text-body-line) * 2);
+  /* Maksimal dua baris; teks lengkap ada di petunjuk dan di riwayat. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   color: var(--sd-gray-90);
   font-size: var(--sd-text-body-size);
   line-height: var(--sd-text-body-line);
@@ -457,6 +470,6 @@
 }
 
 
-.rDetail > .times {
-  align-self: stretch;
+.gridSub {
+  row-gap: 0;
 }

@@ -196,11 +196,6 @@ export function PengecekanData() {
               Tarik data terbaru semua produsen. Sistem akan mengecek error
               teknis dan kecocokan metadata.
             </p>
-            {ringkas && commonAt ? (
-              <p className={styles.meta}>
-                Terakhir dialirkan <b>{formatTime(commonAt)}</b>
-              </p>
-            ) : null}
             <div className={styles.progress}>
               <progress
                 className={styles.bar}
@@ -270,7 +265,7 @@ export function PengecekanData() {
           </div>
         ) : null}
 
-        <ul className={styles.grid}>
+        <ul className={`${styles.grid} ${ringkas ? styles.gridSub : ""}`}>
           {shown.length === 0 ? (
             <li className={styles.empty}>
               Tidak ada produsen yang perlu tindakan.
@@ -282,10 +277,6 @@ export function PengecekanData() {
               p.status === "ditolak" ? "Ditolak" : "Disetujui";
             const noLookData = p.status === "belum" || p.status === "diperiksa";
             const attention = needsAction(p.status);
-            const hasDetails =
-              Boolean(p.dicekAt) ||
-              decided ||
-              Boolean(p.dialirkanAt && p.dialirkanAt !== commonAt);
             const actionsNode = (
               <div className={styles.actions}>
                 {p.status === "gagal" ? (
@@ -359,54 +350,51 @@ export function PengecekanData() {
                         <StatusBadge status={p.status} />
                       </div>
                     </div>
-                    <p className={styles.statusMsg}>{message(p)}</p>
+                    <p
+                      className={styles.statusMsg}
+                      title={
+                        p.status === "ditolak" && p.rejectReason
+                          ? `Alasan: ${p.rejectReason}`
+                          : undefined
+                      }
+                    >
+                      {message(p)}
+                    </p>
                   </div>
                   <div className={styles.rDetail}>
-                    {hasDetails ? (
-                      <>
-                        <hr className={styles.sep} />
-                        <dl className={styles.times}>
-                          {p.dialirkanAt && p.dialirkanAt !== commonAt ? (
-                            <div>
-                              <dt>Dialirkan</dt>
-                              <dd>{formatTime(p.dialirkanAt)}</dd>
-                            </div>
-                          ) : null}
-                          {p.dicekAt ? (
-                            <div>
-                              <dt>Dicek sistem</dt>
-                              <dd>{formatTime(p.dicekAt)}</dd>
-                            </div>
-                          ) : null}
-                          {decided ? (
-                            <>
-                              <div>
-                                <dt>{decisionLabel} oleh</dt>
-                                <dd className={styles.wrap}>{p.decidedBy}</dd>
-                              </div>
-                              <div>
-                                <dt>{decisionLabel} pada</dt>
-                                <dd>{formatTime(p.decidedAt)}</dd>
-                              </div>
-                            </>
-                          ) : null}
-                        </dl>
-                      </>
-                    ) : null}
+                    <hr className={styles.sep} />
+                    <dl className={styles.times}>
+                      <div>
+                        <dt>Dialirkan</dt>
+                        <dd>{formatTime(p.dialirkanAt)}</dd>
+                      </div>
+                      <div>
+                        <dt>Dicek sistem</dt>
+                        <dd>{formatTime(p.dicekAt)}</dd>
+                      </div>
+                      <div>
+                        <dt>Diputuskan oleh</dt>
+                        <dd className={styles.wrap}>
+                          {decided && p.decidedBy ? p.decidedBy : "-"}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Diputuskan pada</dt>
+                        <dd>{decided ? formatTime(p.decidedAt) : "-"}</dd>
+                      </div>
+                    </dl>
+                    <hr className={styles.sep} />
                     {p.history.length > 0 ? (
-                      <>
-                        <hr className={styles.sep} />
-                        <button
-                          type="button"
-                          className={styles.link}
-                          onClick={() =>
-                            setDialog({ kind: "riwayat", id: p.id })
-                          }
-                        >
-                          Tampilkan riwayat
-                        </button>
-                      </>
-                    ) : null}
+                      <button
+                        type="button"
+                        className={styles.link}
+                        onClick={() => setDialog({ kind: "riwayat", id: p.id })}
+                      >
+                        Tampilkan riwayat
+                      </button>
+                    ) : (
+                      <span className={styles.linkOff}>Belum ada riwayat</span>
+                    )}
                   </div>
                   <div className={`${styles.rFoot} ${styles.footer}`}>
                     {noLookData ? (
