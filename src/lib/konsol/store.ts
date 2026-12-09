@@ -5,7 +5,7 @@ import {
   type KonsolState,
 } from "./pengecekan";
 
-const KEY = "konsol-pengecekan-v5";
+const KEY = "konsol-pengecekan-v6";
 const DEFAULT = initialState();
 
 let state: KonsolState = DEFAULT;

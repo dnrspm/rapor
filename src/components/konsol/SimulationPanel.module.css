@@ -110,3 +110,13 @@
   align-items: center;
   gap: 8px;
 }
+
+/* Tombol pilihan yang sedang aktif pada bilah gelap */
+.on {
+  background: var(--sd-white);
+  color: var(--sd-gray-90);
+}
+
+.on:hover:not(:disabled) {
+  background: var(--sd-white) !important;
+}

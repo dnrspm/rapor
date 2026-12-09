@@ -76,6 +76,25 @@ export function PrototypeBar() {
         >
           Reset
         </button>
+        <span className={styles.label}>Kartu</span>
+        {(
+          [
+            { value: "ringkas", label: "Ringkas" },
+            { value: "prd", label: "Sesuai PRD" },
+          ] as const
+        ).map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            className={`${small} ${state.cardLayout === o.value ? styles.on : ""}`}
+            aria-pressed={state.cardLayout === o.value}
+            onClick={() =>
+              dispatch({ type: "config", patch: { cardLayout: o.value } })
+            }
+          >
+            {o.label}
+          </button>
+        ))}
         <button
           type="button"
           className={`${small} ${styles.more}`}

@@ -95,6 +95,23 @@ export function PengecekanData() {
     (p) =>
       p.status === "menunggu" || p.status === "gagal" || p.status === "error",
   ).length;
+  const ringkas = state.cardLayout === "ringkas";
+  // Waktu "Terakhir dialirkan" yang dipakai bersama (paling sering muncul).
+  const counts = new Map<string, number>();
+  for (const p of state.producers) {
+    if (p.dialirkanAt) {
+      counts.set(p.dialirkanAt, (counts.get(p.dialirkanAt) ?? 0) + 1);
+    }
+  }
+  const commonAt =
+    [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  const [filter, setFilter] = useState<"semua" | "tindakan">("semua");
+  const needsAction = (s: string) =>
+    s === "menunggu" || s === "gagal" || s === "error";
+  const shown =
+    ringkas && filter === "tindakan"
+      ? state.producers.filter((p) => needsAction(p.status))
+      : state.producers;
   const target =
     dialog && "id" in dialog
       ? state.producers.find((p) => p.id === dialog.id)
@@ -179,6 +196,11 @@ export function PengecekanData() {
               Tarik data terbaru semua produsen. Sistem akan mengecek error
               teknis dan kecocokan metadata.
             </p>
+            {ringkas && commonAt ? (
+              <p className={styles.meta}>
+                Terakhir dialirkan <b>{formatTime(commonAt)}</b>
+              </p>
+            ) : null}
             <div className={styles.progress}>
               <progress
                 className={styles.bar}
@@ -223,8 +245,38 @@ export function PengecekanData() {
           </div>
         </section>
 
+        {ringkas ? (
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="Filter kartu"
+          >
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.sm} ${ui.secondary} ${filter === "semua" ? styles.filterOn : ""}`}
+              aria-pressed={filter === "semua"}
+              onClick={() => setFilter("semua")}
+            >
+              Semua ({total})
+            </button>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.sm} ${ui.secondary} ${filter === "tindakan" ? styles.filterOn : ""}`}
+              aria-pressed={filter === "tindakan"}
+              onClick={() => setFilter("tindakan")}
+            >
+              Perlu tindakan ({needAction})
+            </button>
+          </div>
+        ) : null}
+
         <ul className={styles.grid}>
-          {state.producers.map((p) => {
+          {shown.length === 0 ? (
+            <li className={styles.empty}>
+              Tidak ada produsen yang perlu tindakan.
+            </li>
+          ) : null}
+          {shown.map((p) => {
             const decided = p.status === "disetujui" || p.status === "ditolak";
             const decisionLabel =
               p.status === "ditolak" ? "Ditolak" : "Disetujui";
@@ -238,28 +290,54 @@ export function PengecekanData() {
                       <StatusBadge status={p.status} />
                     </div>
                   </div>
-                  <dl className={styles.times}>
-                    <div>
-                      <dt>Terakhir dialirkan</dt>
-                      <dd>{formatTime(p.dialirkanAt)}</dd>
-                    </div>
-                    <div>
-                      <dt>Terakhir dicek sistem</dt>
-                      <dd>{formatTime(p.dicekAt)}</dd>
-                    </div>
-                    {decided ? (
-                      <>
+                  {ringkas ? (
+                    <dl className={styles.times}>
+                      {p.dialirkanAt && p.dialirkanAt !== commonAt ? (
+                        <div>
+                          <dt>Dialirkan</dt>
+                          <dd>{formatTime(p.dialirkanAt)}</dd>
+                        </div>
+                      ) : null}
+                      <div>
+                        <dt>Dicek sistem</dt>
+                        <dd>{formatTime(p.dicekAt)}</dd>
+                      </div>
+                      {decided ? (
                         <div>
                           <dt>{decisionLabel} oleh</dt>
-                          <dd className={styles.wrap}>{p.decidedBy}</dd>
+                          <dd className={styles.wrap}>
+                            {p.decidedBy}
+                            <span className={styles.sub}>
+                              {formatTime(p.decidedAt)}
+                            </span>
+                          </dd>
                         </div>
-                        <div>
-                          <dt>{decisionLabel} pada</dt>
-                          <dd>{formatTime(p.decidedAt)}</dd>
-                        </div>
-                      </>
-                    ) : null}
-                  </dl>
+                      ) : null}
+                    </dl>
+                  ) : (
+                    <dl className={styles.times}>
+                      <div>
+                        <dt>Terakhir dialirkan</dt>
+                        <dd>{formatTime(p.dialirkanAt)}</dd>
+                      </div>
+                      <div>
+                        <dt>Terakhir dicek sistem</dt>
+                        <dd>{formatTime(p.dicekAt)}</dd>
+                      </div>
+                      {decided ? (
+                        <>
+                          <div>
+                            <dt>{decisionLabel} oleh</dt>
+                            <dd className={styles.wrap}>{p.decidedBy}</dd>
+                          </div>
+                          <div>
+                            <dt>{decisionLabel} pada</dt>
+                            <dd>{formatTime(p.decidedAt)}</dd>
+                          </div>
+                        </>
+                      ) : null}
+                    </dl>
+                  )}
                   <p className={`${styles.callout} ${tone[p.status]}`}>
                     <span className={ui.srOnly}>{statusLabel[p.status]}: </span>
                     {message(p)}

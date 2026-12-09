@@ -60,6 +60,8 @@ export type KonsolState = {
   authorized: boolean;
   /** Hasil simulasi pengaliran ke preview. */
   previewSim: "berhasil" | "gagal";
+  /** Variasi tata letak kartu: ringkas (usulan UX) atau sesuai PRD (semua field per kartu). */
+  cardLayout: "ringkas" | "prd";
   preview: PreviewState;
 };
 
@@ -273,6 +275,7 @@ export function initialState(preset: Preset = "awal"): KonsolState {
     confirmedAt: null,
     authorized: true,
     previewSim: "berhasil",
+    cardLayout: "ringkas",
     preview: idlePreview,
   };
 }
@@ -290,7 +293,10 @@ export type Action =
   | {
       type: "config";
       patch: Partial<
-        Pick<KonsolState, "confirmed" | "authorized" | "previewSim">
+        Pick<
+          KonsolState,
+          "confirmed" | "authorized" | "previewSim" | "cardLayout"
+        >
       >;
     }
   | { type: "setProducer"; id: string; patch: Partial<Pick<Producer, "sim">> }
@@ -516,6 +522,7 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
         ...initialState(action.name),
         authorized: state.authorized,
         previewSim: state.previewSim,
+        cardLayout: state.cardLayout,
       };
   }
 }

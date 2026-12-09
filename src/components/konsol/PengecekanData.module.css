@@ -335,3 +335,41 @@
   box-shadow: var(--sd-elevation-06);
   color: var(--sd-white);
 }
+
+.meta {
+  margin: 8px 0 0;
+  color: var(--sd-text-subdued);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+
+.meta b {
+  color: var(--sd-text-default);
+  font-weight: 600;
+}
+
+.sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--sd-text-subdued);
+  font-weight: 400;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filterOn {
+  background: var(--sd-gray-10);
+  border-color: var(--sd-gray-90);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  background: var(--sd-white);
+  border-radius: var(--sd-radius-md);
+  text-align: center;
+  color: var(--sd-text-subdued);
+}
