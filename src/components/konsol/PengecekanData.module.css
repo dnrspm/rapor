@@ -407,42 +407,33 @@
 
 /* Tata letak ringkas: tiap kartu memakai subgrid agar baris judul, rincian,
    pesan, tautan, dan footer sejajar antar-kartu dalam satu baris. */
+/* Tata letak ringkas: kolom biasa. Jarak di atas dan di bawah setiap
+   pemisah selalu 16px; ruang sisa hanya jatuh di atas footer. */
 .cardSub {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  margin-bottom: 24px;
-}
-
-.cardSub > * {
-  margin-left: 20px;
-  margin-right: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Kelompok 1: identitas dan status */
 .rHead {
-  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 20px;
+  margin: 20px 20px 0;
 }
 
-/* Kelompok 2: data berpasangan dan tautan riwayat */
+/* Kelompok 2 dan 3: data berpasangan dan tautan riwayat */
 .rDetail {
-  grid-row: 2;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  margin-top: 16px;
-  margin-bottom: 16px;
+  margin: 16px 20px;
 }
 
+
 .cardSub > .rFoot {
-  grid-row: 3;
-  margin: 0;
   padding: 16px 20px 20px;
 }
 
@@ -465,9 +456,6 @@
   font-weight: 400;
 }
 
-.gridSub {
-  row-gap: 0;
-}
 
 .rDetail > .times {
   align-self: stretch;

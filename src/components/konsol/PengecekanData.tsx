@@ -270,7 +270,7 @@ export function PengecekanData() {
           </div>
         ) : null}
 
-        <ul className={`${styles.grid} ${ringkas ? styles.gridSub : ""}`}>
+        <ul className={styles.grid}>
           {shown.length === 0 ? (
             <li className={styles.empty}>
               Tidak ada produsen yang perlu tindakan.
