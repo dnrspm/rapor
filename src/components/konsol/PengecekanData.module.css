@@ -58,21 +58,10 @@
   color: var(--sd-green-60);
 }
 
-/* Ringkasan: label–nilai ala DescriptionList, terpisah dari deskripsi. */
+/* Ringkasan satu baris, diberi jarak 12px dari deskripsi agar tidak
+   terbaca sebagai lanjutan kalimatnya. */
 .summary {
-  margin: 16px 0 0;
-}
-
-.summary dt {
-  font-size: var(--sd-text-bodysmall-size);
-  line-height: var(--sd-text-bodysmall-line);
-  color: var(--sd-gray-60);
-}
-
-.summary dd {
-  margin: 4px 0 0;
-  font-weight: 600;
-  color: var(--sd-gray-90);
+  margin: 12px 0 0;
 }
 
 .grid {
