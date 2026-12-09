@@ -109,10 +109,11 @@ export function PengecekanData() {
   const [filter, setFilter] = useState<"semua" | "tindakan">("semua");
   const needsAction = (s: string) =>
     s === "menunggu" || s === "gagal" || s === "error";
-  const shown =
-    ringkas && filter === "tindakan"
-      ? state.producers.filter((p) => needsAction(p.status))
-      : state.producers;
+  // Bila tak ada lagi yang perlu tindakan, filter otomatis kembali ke semua.
+  const filtering = ringkas && filter === "tindakan" && needAction > 0;
+  const shown = filtering
+    ? state.producers.filter((p) => needsAction(p.status))
+    : state.producers;
   const target =
     dialog && "id" in dialog
       ? state.producers.find((p) => p.id === dialog.id)
@@ -210,10 +211,28 @@ export function PengecekanData() {
                 </b>{" "}
                 produsen disetujui
                 {needAction > 0 ? (
-                  <span className={styles.attention}>
-                    {" "}
-                    · {needAction} perlu tindakan
-                  </span>
+                  ringkas ? (
+                    <>
+                      {" · "}
+                      <button
+                        type="button"
+                        className={`${styles.attention} ${styles.filterToggle}`}
+                        aria-pressed={filtering}
+                        onClick={() =>
+                          setFilter(filtering ? "semua" : "tindakan")
+                        }
+                      >
+                        {filtering
+                          ? "Tampilkan semua"
+                          : `${needAction} perlu tindakan`}
+                      </button>
+                    </>
+                  ) : (
+                    <span className={styles.attention}>
+                      {" "}
+                      · {needAction} perlu tindakan
+                    </span>
+                  )
                 ) : null}
               </p>
             </div>
@@ -241,37 +260,7 @@ export function PengecekanData() {
           </div>
         </section>
 
-        {ringkas ? (
-          <div
-            className={styles.filters}
-            role="group"
-            aria-label="Filter kartu"
-          >
-            <button
-              type="button"
-              className={`${ui.btn} ${ui.sm} ${ui.secondary} ${filter === "semua" ? styles.filterOn : ""}`}
-              aria-pressed={filter === "semua"}
-              onClick={() => setFilter("semua")}
-            >
-              Semua ({total})
-            </button>
-            <button
-              type="button"
-              className={`${ui.btn} ${ui.sm} ${ui.secondary} ${filter === "tindakan" ? styles.filterOn : ""}`}
-              aria-pressed={filter === "tindakan"}
-              onClick={() => setFilter("tindakan")}
-            >
-              Perlu tindakan ({needAction})
-            </button>
-          </div>
-        ) : null}
-
         <ul className={`${styles.grid} ${ringkas ? styles.gridSub : ""}`}>
-          {shown.length === 0 ? (
-            <li className={styles.empty}>
-              Tidak ada produsen yang perlu tindakan.
-            </li>
-          ) : null}
           {shown.map((p) => {
             const decided = p.status === "disetujui" || p.status === "ditolak";
             const decisionLabel =

@@ -556,3 +556,25 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Teks "n perlu tindakan" yang bisa diklik untuk menyaring kartu. */
+.filterToggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.filterToggle:hover {
+  text-decoration-thickness: 2px;
+}
+
+.filterToggle:focus-visible {
+  outline: 2px solid var(--sd-interactive-focused);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
