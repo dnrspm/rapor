@@ -380,9 +380,7 @@ export function PengecekanData() {
                         </div>
                       ) : null}
                     </dl>
-                    <p
-                      className={`${attention ? `${styles.callout} ${tone[p.status]}` : styles.plainMsg}`}
-                    >
+                    <p className={styles.plainMsg}>
                       <span className={ui.srOnly}>
                         {statusLabel[p.status]}:{" "}
                       </span>
