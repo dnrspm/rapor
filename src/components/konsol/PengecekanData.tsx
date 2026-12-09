@@ -372,30 +372,6 @@ export function PengecekanData() {
                       ) : null}
                     </div>
                     <div className={styles.btnRow}>
-                      {noLookData ? (
-                        <button
-                          type="button"
-                          className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
-                          disabled
-                          title={
-                            p.status === "belum"
-                              ? "Alirkan data dulu untuk menampilkan data."
-                              : "Data bisa ditampilkan setelah pengecekan selesai."
-                          }
-                        >
-                          Tampilkan Data
-                        </button>
-                      ) : (
-                        <a
-                          className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
-                          href={lookerHref(p)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Tampilkan Data
-                          <span className={ui.srOnly}> (tab baru)</span>
-                        </a>
-                      )}
                       <button
                         type="button"
                         className={`${ui.btn} ${ui.sm} ${ui.secondary}`}
@@ -429,11 +405,33 @@ export function PengecekanData() {
                       </div>
                     </dl>
                   </div>
-                  {attention ? (
-                    <div className={`${styles.rFoot} ${styles.footer}`}>
-                      {actionsNode}
-                    </div>
-                  ) : null}
+                  <div className={`${styles.rFoot} ${styles.footer}`}>
+                    {noLookData ? (
+                      <button
+                        type="button"
+                        className={`${ui.btn} ${ui.secondary}`}
+                        disabled
+                        title={
+                          p.status === "belum"
+                            ? "Alirkan data dulu untuk menampilkan data."
+                            : "Data bisa ditampilkan setelah pengecekan selesai."
+                        }
+                      >
+                        Tampilkan Data
+                      </button>
+                    ) : (
+                      <a
+                        className={`${ui.btn} ${ui.secondary}`}
+                        href={lookerHref(p)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Tampilkan Data
+                        <span className={ui.srOnly}> (tab baru)</span>
+                      </a>
+                    )}
+                    {attention ? actionsNode : null}
+                  </div>
                 </li>
               );
             }
