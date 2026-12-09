@@ -5,29 +5,30 @@
   padding: 40px 60px 64px;
 }
 
+/* Pemilih tahun data di header halaman: label di kiri, kolom 40px. */
 .year {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
 }
 
 .yearLabel {
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
-  font-weight: 600;
+  color: var(--sd-gray-60);
+  white-space: nowrap;
 }
 
 .select {
-  width: 100%;
-  height: 52px;
-  padding: 0 16px;
+  width: 240px;
+  height: 40px;
+  padding: 0 12px;
   background: var(--sd-white);
-  border: 1px solid var(--sd-gray-10);
+  border: 1px solid var(--sd-gray-50);
   border-radius: var(--sd-radius-sm);
-  box-shadow: var(--sd-elevation-01);
   font: inherit;
   font-weight: 600;
-  color: var(--sd-text-default);
+  color: var(--sd-gray-90);
 }
 
 .hint {

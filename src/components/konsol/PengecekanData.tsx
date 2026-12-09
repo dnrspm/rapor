@@ -153,22 +153,23 @@ export function PengecekanData() {
         eyebrow="Pengecekan Data"
         title="Data Rapor Pendidikan"
         image="/assets/konsol/img-magnifying-glass-identify.svg"
+        action={
+          <div className={styles.year}>
+            <label htmlFor="tahun-data" className={styles.yearLabel}>
+              Tahun data
+            </label>
+            <select
+              id="tahun-data"
+              className={styles.select}
+              defaultValue={state.year}
+            >
+              <option value={state.year}>Rapor Pendidikan {state.year}</option>
+            </select>
+          </div>
+        }
       />
 
       <div className={styles.content}>
-        <div className={styles.year}>
-          <label htmlFor="tahun-data" className={styles.yearLabel}>
-            Pilih Konsol (Tahun Data)
-          </label>
-          <select
-            id="tahun-data"
-            className={styles.select}
-            defaultValue={state.year}
-          >
-            <option value={state.year}>Rapor Pendidikan {state.year}</option>
-          </select>
-        </div>
-
         {state.confirmed ? (
           <div className={styles.locked} role="status">
             <LockClosedIcon width={24} height={24} aria-hidden="true" />
