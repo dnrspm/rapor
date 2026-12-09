@@ -445,12 +445,10 @@
   padding: 16px 20px;
 }
 
-/* Pesan status: kalimat untuk pengguna, dibedakan dari rincian lewat ukuran
-   teks dan garis di kiri, tanpa warna. */
+/* Pesan status: teks Body biasa di bawah badge. Pembedanya dari rincian adalah
+   berat huruf (regular vs semibold) dan posisinya, bukan hiasan tambahan. */
 .statusMsg {
   margin: 0;
-  padding-left: 12px;
-  border-left: 3px solid var(--sd-gray-40);
   color: var(--sd-gray-90);
   font-size: var(--sd-text-body-size);
   line-height: var(--sd-text-body-line);
