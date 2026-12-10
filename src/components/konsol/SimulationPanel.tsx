@@ -12,6 +12,7 @@ const outcomes: { value: SimOutcome; label: string }[] = [
   { value: "lolos", label: "Lolos pengecekan" },
   { value: "error", label: "Error teknis" },
   { value: "gagal", label: "Gagal diperiksa sistem" },
+  { value: "belum", label: "Data belum tersedia" },
 ];
 
 const scenarios: { name: Preset; label: string }[] = [
@@ -124,6 +125,7 @@ export function PrototypeBar() {
               <tr>
                 <th scope="col">Produsen</th>
                 <th scope="col">Hasil pengecekan</th>
+                <th scope="col">Data berubah</th>
               </tr>
             </thead>
             <tbody>
@@ -149,6 +151,20 @@ export function PrototypeBar() {
                         </option>
                       ))}
                     </select>
+                  </td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      aria-label={`Data ${p.name} berubah dari pengaliran sebelumnya`}
+                      checked={p.dataBerubah}
+                      onChange={(e) =>
+                        dispatch({
+                          type: "setProducer",
+                          id: p.id,
+                          patch: { dataBerubah: e.target.checked },
+                        })
+                      }
+                    />
                   </td>
                 </tr>
               ))}

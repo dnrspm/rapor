@@ -15,7 +15,8 @@ export type ProducerStatus =
   | "ditolak"
   | "disetujui";
 
-export type SimOutcome = "lolos" | "error" | "gagal";
+/** "belum": setelah dicek, data produsen ternyata belum tersedia di Pusdatin. */
+export type SimOutcome = "lolos" | "error" | "gagal" | "belum";
 
 export type HistoryEntry = {
   at: string;
@@ -24,11 +25,23 @@ export type HistoryEntry = {
   note?: string;
 };
 
+/** Keputusan sebelum pengaliran ulang; dipulihkan bila data tidak berubah. */
+export type PriorDecision = {
+  status: "disetujui" | "ditolak";
+  decidedAt: string | null;
+  decidedBy: string | null;
+  rejectReason: string | null;
+};
+
 export type Producer = {
   id: string;
   name: string;
   /** Hasil pengecekan yang disimulasikan saat data dialirkan. */
   sim: SimOutcome;
+  /** Simulasi: data berbeda dari pengaliran sebelumnya. */
+  dataBerubah: boolean;
+  /** Keputusan yang berlaku sebelum pengaliran ulang berjalan. */
+  prior: PriorDecision | null;
   status: ProducerStatus;
   dialirkanAt: string | null;
   checkStartedAt: string | null;
@@ -114,6 +127,8 @@ function makeProducers(preset: Preset): Producer[] {
     id: slug(name),
     name,
     sim: SIMS[i],
+    dataBerubah: false,
+    prior: null,
     status: "belum",
     dialirkanAt: null,
     checkStartedAt: null,
@@ -299,7 +314,11 @@ export type Action =
         >
       >;
     }
-  | { type: "setProducer"; id: string; patch: Partial<Pick<Producer, "sim">> }
+  | {
+      type: "setProducer";
+      id: string;
+      patch: Partial<Pick<Producer, "sim" | "dataBerubah">>;
+    }
   | { type: "preset"; name: Preset };
 
 const mapProducer = (
@@ -342,27 +361,28 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
         ...state,
         producers: state.producers.map((p) => {
           const decided = p.status === "disetujui" || p.status === "ditolak";
-          const history: HistoryEntry[] = [...p.history];
-          if (decided) {
-            history.push({
+          const history: HistoryEntry[] = [
+            ...p.history,
+            {
               at: action.at,
-              status: "dibatalkan",
-              by: SYSTEM,
-              note:
-                p.status === "disetujui"
-                  ? "Persetujuan dibatalkan karena pengaliran ulang"
-                  : "Penolakan dibatalkan karena pengaliran ulang",
-            });
-          }
-          history.push({
-            at: action.at,
-            status: "diperiksa",
-            by: ACTOR,
-            note: "Data dialirkan",
-          });
+              status: "diperiksa",
+              by: ACTOR,
+              note: "Data dialirkan",
+            },
+          ];
+          // Keputusan tidak langsung dibatalkan: ditentukan setelah dicek ulang.
+          const prior: PriorDecision | null = decided
+            ? {
+                status: p.status as "disetujui" | "ditolak",
+                decidedAt: p.decidedAt,
+                decidedBy: p.decidedBy,
+                rejectReason: p.rejectReason,
+              }
+            : null;
           return {
             ...p,
             status: "diperiksa",
+            prior,
             dialirkanAt: action.at,
             checkStartedAt: action.at,
             dicekAt: null,
@@ -381,18 +401,97 @@ export function reduce(state: KonsolState, action: Action): KonsolState {
     case "resolve":
       return mapProducer(state, action.id, (p) => {
         if (p.status !== "diperiksa") return p;
-        const status: ProducerStatus =
-          p.sim === "lolos"
-            ? "menunggu"
-            : p.sim === "error"
-              ? "error"
-              : "gagal";
+        const prior = p.prior;
+        const cancelled = (note: string): HistoryEntry[] =>
+          prior
+            ? [
+                {
+                  at: action.at,
+                  status: "dibatalkan",
+                  by: SYSTEM,
+                  note,
+                },
+              ]
+            : [];
+        // Data ternyata belum tersedia: kembali ke Belum Dialirkan.
+        if (p.sim === "belum") {
+          return {
+            ...p,
+            status: "belum",
+            prior: null,
+            dialirkanAt: null,
+            checkStartedAt: null,
+            dicekAt: null,
+            history: [
+              ...p.history,
+              ...cancelled(
+                prior?.status === "disetujui"
+                  ? "Persetujuan dibatalkan karena data belum tersedia"
+                  : "Penolakan dibatalkan karena data belum tersedia",
+              ),
+              {
+                at: action.at,
+                status: "belum",
+                by: SYSTEM,
+                note: "Data belum tersedia",
+              },
+            ],
+          };
+        }
+        if (p.sim === "lolos") {
+          // Data tidak berubah: keputusan sebelumnya tetap berlaku.
+          if (prior && !p.dataBerubah) {
+            return {
+              ...p,
+              status: prior.status,
+              prior: null,
+              dicekAt: action.at,
+              decidedAt: prior.decidedAt,
+              decidedBy: prior.decidedBy,
+              rejectReason: prior.rejectReason,
+              history: [
+                ...p.history,
+                {
+                  at: action.at,
+                  status: prior.status,
+                  by: SYSTEM,
+                  note: "Dicek ulang, tidak ada perubahan data",
+                },
+              ],
+            };
+          }
+          return {
+            ...p,
+            status: "menunggu",
+            prior: null,
+            dicekAt: action.at,
+            history: [
+              ...p.history,
+              ...cancelled(
+                prior?.status === "disetujui"
+                  ? "Persetujuan dibatalkan karena data berubah"
+                  : "Penolakan dibatalkan karena data berubah",
+              ),
+              { at: action.at, status: "menunggu", by: SYSTEM },
+            ],
+          };
+        }
+        const status: ProducerStatus = p.sim === "error" ? "error" : "gagal";
         return {
           ...p,
           status,
+          prior: null,
           // Pengecekan yang gagal tidak menghasilkan waktu "terakhir dicek".
           dicekAt: status === "gagal" ? null : action.at,
-          history: [...p.history, { at: action.at, status, by: SYSTEM }],
+          history: [
+            ...p.history,
+            ...cancelled(
+              prior?.status === "disetujui"
+                ? "Persetujuan dibatalkan karena pengecekan ulang"
+                : "Penolakan dibatalkan karena pengecekan ulang",
+            ),
+            { at: action.at, status, by: SYSTEM },
+          ],
         };
       });
     case "periksaUlang":

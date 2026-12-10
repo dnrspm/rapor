@@ -588,8 +588,8 @@ export function PengecekanData() {
         }
       >
         <p>
-          Semua data akan dicek ulang. {decisions} persetujuan/penolakan akan
-          dibatalkan.
+          Semua data akan dicek ulang. Dari {decisions} persetujuan/penolakan,
+          yang datanya berubah akan dibatalkan.
         </p>
       </Dialog>
 
