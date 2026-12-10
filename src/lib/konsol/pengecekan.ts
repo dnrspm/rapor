@@ -126,7 +126,9 @@ function makeProducers(preset: Preset): Producer[] {
   const base = (name: string, i: number): Producer => ({
     id: slug(name),
     name,
-    sim: SIMS[i],
+    // Skenario awal: PDM Dasmen belum mengirim data, agar terlihat bahwa
+    // sebuah produsen bisa tetap "Belum Dialirkan" setelah pengecekan.
+    sim: preset === "awal" && i === SIMS.length - 1 ? "belum" : SIMS[i],
     dataBerubah: false,
     prior: null,
     status: "belum",
