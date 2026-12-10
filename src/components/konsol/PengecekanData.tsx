@@ -85,15 +85,10 @@ export function PengecekanData() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const total = state.producers.length;
   const decisions = decisionCount(state);
   const checking = isChecking(state);
   const view = previewView(state);
   const pending = state.producers.filter((p) => p.status !== "disetujui");
-  const needAction = state.producers.filter(
-    (p) =>
-      p.status === "menunggu" || p.status === "gagal" || p.status === "error",
-  ).length;
   const ringkas = state.cardLayout === "ringkas";
   // Waktu "Terakhir dialirkan" yang dipakai bersama (paling sering muncul).
   const counts = new Map<string, number>();
@@ -104,14 +99,8 @@ export function PengecekanData() {
   }
   const commonAt =
     [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  const [filter, setFilter] = useState<"semua" | "tindakan">("semua");
   const needsAction = (s: string) =>
     s === "menunggu" || s === "gagal" || s === "error";
-  // Bila tak ada lagi yang perlu tindakan, filter otomatis kembali ke semua.
-  const filtering = ringkas && filter === "tindakan" && needAction > 0;
-  const shown = filtering
-    ? state.producers.filter((p) => needsAction(p.status))
-    : state.producers;
   const target =
     dialog && "id" in dialog
       ? state.producers.find((p) => p.id === dialog.id)
@@ -233,36 +222,8 @@ export function PengecekanData() {
           </div>
         </section>
 
-        {ringkas ? (
-          <div
-            className={styles.filters}
-            role="group"
-            aria-label="Filter produsen"
-          >
-            {(
-              [
-                ["semua", "Semua produsen", total],
-                ["tindakan", "Perlu tindakan", needAction],
-              ] as const
-            ).map(([key, label, count]) => {
-              const active = key === "tindakan" ? filtering : !filtering;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className={`${styles.chip} ${active ? styles.chipOn : ""}`}
-                  aria-pressed={active}
-                  onClick={() => setFilter(key)}
-                >
-                  {label} <span className={styles.chipCount}>{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-
         <ul className={`${styles.grid} ${ringkas ? styles.gridSub : ""}`}>
-          {shown.map((p) => {
+          {state.producers.map((p) => {
             const decided = p.status === "disetujui" || p.status === "ditolak";
             const decisionLabel =
               p.status === "ditolak" ? "Ditolak" : "Disetujui";
